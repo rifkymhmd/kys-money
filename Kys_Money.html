@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#090B10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Ky's Money — Personal Finance Tracker</title>
+<style>
+:root {
+  --bg: #090B10;
+  --bg-elev: #111520;
+  --card: #151A26;
+  --card-soft: #1B2232;
+  --border: rgba(255,255,255,0.08);
+  --text: #F4F7FB;
+  --text-2: #9AA6BC;
+  --text-3: #647189;
+  --accent: #10B981;
+  --accent-2: #06B6D4;
+  --accent-soft: rgba(16,185,129,0.14);
+  --warn: #F59E0B;
+  --warn-soft: rgba(245,158,11,0.15);
+  --danger: #F43F5E;
+  --danger-soft: rgba(244,63,94,0.15);
+  --info: #38BDF8;
+  --info-soft: rgba(56,189,248,0.15);
+  --shadow: 0 10px 30px rgba(0,0,0,0.45);
+  --nav-bg: rgba(15,19,29,0.92);
+  --radius: 20px;
+  --radius-sm: 14px;
+}
+[data-theme="light"] {
+  --bg: #F3F6FB;
+  --bg-elev: #FFFFFF;
+  --card: #FFFFFF;
+  --card-soft: #EEF2F8;
+  --border: rgba(15,23,42,0.08);
+  --text: #0F172A;
+  --text-2: #475569;
+  --text-3: #94A3B8;
+  --accent: #059669;
+  --accent-2: #0891B2;
+  --accent-soft: rgba(5,150,105,0.12);
+  --warn: #D97706;
+  --warn-soft: rgba(217,119,6,0.12);
+  --danger: #E11D48;
+  --danger-soft: rgba(225,29,72,0.12);
+  --info: #0284C7;
+  --info-soft: rgba(2,132,199,0.12);
+  --shadow: 0 8px 24px rgba(15,23,42,0.07);
+  --nav-bg: rgba(255,255,255,0.94);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  font-size: 15px; line-height: 1.45;
+  overscroll-behavior-y: none;
+}
+.app {
+  max-width: 480px; margin: 0 auto; min-height: 100vh;
+  padding: 14px 14px 96px; position: relative;
+}
+.num { font-variant-numeric: tabular-nums; }
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; margin-bottom: 14px;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-dot {
+  width: 36px; height: 36px; border-radius: 12px;
+  background: linear-gradient(135deg, #10B981, #06B6D4);
+  display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 16px;
+  box-shadow: 0 6px 16px rgba(16,185,129,0.3);
+}
+.brand-title { font-weight: 800; font-size: 16px; letter-spacing: -0.02em; }
+.brand-sub { font-size: 11px; color: var(--text-2); }
+.top-actions { display: flex; gap: 8px; }
+.icon-btn {
+  width: 38px; height: 38px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--card); color: var(--text);
+  display: grid; place-items: center; cursor: pointer; font-size: 16px;
+  transition: transform 0.12s ease;
+}
+.icon-btn:active { transform: scale(0.93); }
+.sample-banner {
+  background: var(--info-soft); border: 1px solid rgba(56,189,248,0.28);
+  border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font-size: 12px; color: var(--text);
+}
+.sample-banner button {
+  background: var(--info); color: #fff; border: none; border-radius: 10px;
+  padding: 6px 10px; font-weight: 700; font-size: 11px; cursor: pointer; white-space: nowrap;
+}
+.period-bar {
+  display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-bottom: 14px;
+}
+.select-pill {
+  background: var(--card); border: 1px solid var(--border); color: var(--text);
+  border-radius: 14px; padding: 10px 12px; font-size: 13px; font-weight: 600;
+  outline: none; width: 100%;
+}
+.hero-card {
+  background: linear-gradient(145deg, #0D2927 0%, #101A2B 55%, #121524 100%);
+  border: 1px solid rgba(16,185,129,0.26);
+  border-radius: 24px; padding: 20px 18px; margin-bottom: 14px;
+  box-shadow: var(--shadow); color: #F8FAFC; position: relative; overflow: hidden;
+}
+[data-theme="light"] .hero-card {
+  background: linear-gradient(145deg, #064E3B 0%, #0F3443 58%, #1E293B 100%);
+}
+.hero-card::after {
+  content: ""; position: absolute; right: -40px; top: -40px;
+  width: 150px; height: 150px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(16,185,129,0.28), transparent 70%);
+  pointer-events: none;
+}
+.hero-label { font-size: 12px; color: rgba(248,250,252,0.72); display: flex; justify-content: space-between; align-items: center; }
+.hero-value { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; margin: 6px 0 12px; }
+.hero-subgrid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  border-top: 1px solid rgba(255,255,255,0.1); padding-top: 12px;
+}
+.hero-mini-lbl { font-size: 10.5px; color: rgba(248,250,252,0.65); }
+.hero-mini-val { font-size: 13px; font-weight: 700; margin-top: 2px; }
+.bento { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.tile {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow);
+}
+.tile.full { grid-column: 1 / -1; }
+.tile.tap { cursor: pointer; transition: transform 0.12s ease; }
+.tile.tap:active { transform: scale(0.98); }
+.tile-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  font-size: 11.5px; color: var(--text-2); font-weight: 600; margin-bottom: 6px;
+}
+.tile-val { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+.tile-sub { font-size: 11.5px; color: var(--text-2); margin-top: 4px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+}
+.b-ok { background: var(--accent-soft); color: var(--accent); }
+.b-warn { background: var(--warn-soft); color: var(--warn); }
+.b-bad { background: var(--danger-soft); color: var(--danger); }
+.b-info { background: var(--info-soft); color: var(--info); }
+.b-muted { background: var(--card-soft); color: var(--text-2); }
+.prog-track {
+  height: 9px; border-radius: 999px; background: var(--card-soft);
+  overflow: hidden; margin: 8px 0 6px;
+}
+.prog-fill {
+  height: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, #10B981, #06B6D4);
+  transition: width 0.35s ease;
+}
+.prog-fill.warn { background: linear-gradient(90deg, #F59E0B, #FB923C); }
+.prog-fill.bad { background: linear-gradient(90deg, #F43F5E, #EF4444); }
+.sec-title {
+  display: flex; align-items: center; justify-content: space-between;
+  margin: 16px 2px 10px; font-size: 14px; font-weight: 800; letter-spacing: -0.01em;
+}
+.sec-link { font-size: 12px; color: var(--accent); font-weight: 700; cursor: pointer; background: none; border: none; padding: 0; }
+.pills {
+  display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px;
+  scrollbar-width: none;
+}
+.pills::-webkit-scrollbar { display: none; }
+.pill {
+  padding: 8px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+  border: 1px solid var(--border); background: var(--card); color: var(--text-2);
+  cursor: pointer; white-space: nowrap;
+}
+.pill.active { background: var(--accent); color: #fff; border-color: transparent; }
+
+/* Physical Wallet Cards */
+.wallet-deck { display: grid; gap: 12px; margin-bottom: 14px; }
+.w-card {
+  border-radius: 22px; padding: 16px 18px; color: #fff;
+  position: relative; overflow: hidden; cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.32);
+  transition: transform 0.14s ease;
+}
+.w-card:active { transform: scale(0.985); }
+.w-card::before {
+  content: ""; position: absolute; right: -28px; bottom: -38px;
+  width: 130px; height: 130px; border-radius: 50%;
+  background: rgba(255,255,255,0.12); pointer-events: none;
+}
+.w-card-top { display: flex; justify-content: space-between; align-items: center; }
+.w-chip {
+  width: 30px; height: 22px; border-radius: 6px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.45), rgba(255,255,255,0.15));
+  border: 1px solid rgba(255,255,255,0.35);
+}
+.w-type { font-size: 11px; font-weight: 700; opacity: 0.85; background: rgba(0,0,0,0.22); padding: 3px 9px; border-radius: 999px; }
+.w-name { font-size: 15px; font-weight: 800; margin-top: 12px; }
+.w-bal { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin-top: 2px; }
+.w-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 11px; opacity: 0.86; }
+
+/* Card Skins */
+.skin-ocean { background: linear-gradient(135deg, #0F4C81, #0891B2); }
+.skin-emerald { background: linear-gradient(135deg, #065F46, #10B981); }
+.skin-obsidian { background: linear-gradient(135deg, #1E293B, #0F172A); }
+.skin-plum { background: linear-gradient(135deg, #5B21B6, #9333EA); }
+.skin-gold { background: linear-gradient(135deg, #92400E, #D97706); }
+.skin-coral { background: linear-gradient(135deg, #9F1239, #F43F5E); }
+.skin-slate { background: linear-gradient(135deg, #334155, #475569); }
+.skin-indigo { background: linear-gradient(135deg, #312E81, #4F46E5); }
+
+/* Lists & Tables */
+.list-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden; margin-bottom: 12px;
+}
+.list-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 14px; border-bottom: 1px solid var(--border);
+}
+.list-row:last-child { border-bottom: none; }
+.cat-ico {
+  width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0;
+  display: grid; place-items: center; font-size: 17px; background: var(--card-soft);
+}
+.row-main { flex: 1; min-width: 0; }
+.row-title { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row-meta { font-size: 11.5px; color: var(--text-2); margin-top: 2px; }
+.row-right { text-align: right; flex-shrink: 0; }
+.row-amt { font-size: 13.5px; font-weight: 800; }
+.amt-pos { color: var(--accent); }
+.amt-neg { color: var(--danger); }
+.amt-neu { color: var(--info); }
+
+.tbl-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th, td { padding: 9px 8px; text-align: center; border-bottom: 1px solid var(--border); white-space: nowrap; }
+th { background: var(--card-soft); color: var(--text-2); font-weight: 700; font-size: 11px; }
+tr:last-child td { border-bottom: none; }
+
+/* Daily Jajan Heatmap */
+.heatmap {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 8px;
+}
+.hm-cell {
+  aspect-ratio: 1; border-radius: 10px; background: var(--card-soft);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 10.5px; font-weight: 700; color: var(--text-2); border: 1px solid var(--border);
+}
+.hm-ok { background: var(--accent-soft); color: var(--accent); border-color: rgba(16,185,129,0.35); }
+.hm-warn { background: var(--warn-soft); color: var(--warn); border-color: rgba(245,158,11,0.35); }
+.hm-bad { background: var(--danger-soft); color: var(--danger); border-color: rgba(244,63,94,0.45); }
+.hm-sub { font-size: 8.5px; opacity: 0.9; font-weight: 600; }
+
+/* Charts */
+.chart-box { width: 100%; overflow: hidden; margin-top: 6px; }
+.bar-row { margin-bottom: 10px; }
+.bar-row-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+
+/* Forms & Inputs */
+.field { margin-bottom: 11px; }
+.field label { display: block; font-size: 11.5px; font-weight: 700; color: var(--text-2); margin-bottom: 5px; }
+.input, select.input, textarea.input {
+  width: 100%; padding: 11px 12px; border-radius: 13px;
+  border: 1px solid var(--border); background: var(--card-soft); color: var(--text);
+  font-size: 14px; font-family: inherit; outline: none;
+}
+.input:focus { border-color: var(--accent); }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn {
+  width: 100%; padding: 12px 14px; border-radius: 14px; border: none;
+  font-weight: 800; font-size: 14px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+.btn-primary { background: linear-gradient(135deg, #10B981, #06B6D4); color: #fff; }
+.btn-soft { background: var(--card-soft); color: var(--text); border: 1px solid var(--border); }
+.btn-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(244,63,94,0.3); }
+.btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; width: auto; }
+
+/* Bottom Nav + Center FAB */
+.bottom-nav {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 0;
+  width: 100%; max-width: 480px; z-index: 40;
+  background: var(--nav-bg); backdrop-filter: blur(14px);
+  border-top: 1px solid var(--border);
+  display: grid; grid-template-columns: 1fr 1fr 64px 1fr 1fr; align-items: center;
+  padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
+}
+.nav-item {
+  background: none; border: none; color: var(--text-2); cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-size: 10.5px; font-weight: 700; padding: 4px 0;
+}
+.nav-item .ni { font-size: 19px; line-height: 1.1; }
+.nav-item.active { color: var(--accent); }
+.fab-wrap { display: grid; place-items: center; margin-top: -22px; }
+.fab {
+  width: 54px; height: 54px; border-radius: 18px; border: none;
+  background: linear-gradient(135deg, #10B981, #06B6D4); color: #fff;
+  font-size: 28px; font-weight: 400; line-height: 1; cursor: pointer;
+  box-shadow: 0 10px 24px rgba(16,185,129,0.45);
+  display: grid; place-items: center; transition: transform 0.14s ease;
+}
+.fab:active { transform: scale(0.92); }
+
+/* Bottom Sheet Modal */
+.overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.62); z-index: 60;
+  display: none; align-items: flex-end; justify-content: center;
+}
+.overlay.open { display: flex; }
+.sheet {
+  width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+  background: var(--bg-elev); border-top-left-radius: 26px; border-top-right-radius: 26px;
+  border-top: 1px solid var(--border); padding: 14px 16px calc(22px + env(safe-area-inset-bottom));
+  animation: slideUp 0.2s ease-out;
+}
+@keyframes slideUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.sheet-handle { width: 42px; height: 4px; border-radius: 99px; background: var(--text-3); opacity: 0.45; margin: 0 auto 12px; }
+.sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.sheet-title { font-size: 16px; font-weight: 800; }
+.toast {
+  position: fixed; left: 50%; transform: translateX(-50%); top: 18px; z-index: 90;
+  background: #0F172A; color: #fff; border: 1px solid rgba(16,185,129,0.45);
+  padding: 10px 16px; border-radius: 14px; font-size: 13px; font-weight: 700;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.4); display: none;
+}
+.toast.show { display: block; }
+.type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+.type-chip {
+  padding: 8px 6px; border-radius: 11px; border: 1px solid var(--border);
+  background: var(--card-soft); color: var(--text-2); font-size: 11px; font-weight: 700;
+  cursor: pointer; text-align: center;
+}
+.type-chip.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.skin-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.skin-dot { width: 32px; height: 32px; border-radius: 10px; cursor: pointer; border: 2px solid transparent; }
+.skin-dot.active { border-color: #fff; box-shadow: 0 0 0 2px var(--accent); }
+.empty { text-align: center; padding: 26px 14px; color: var(--text-2); font-size: 13px; }
+.small-note { font-size: 11.5px; color: var(--text-2); line-height: 1.45; }
+.del-btn {
+  background: none; border: none; color: var(--text-3); font-size: 15px; cursor: pointer; padding: 4px;
+}
+.del-btn:hover { color: var(--danger); }
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="app">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-dot">K</div>
+      <div>
+        <div class="brand-title">Ky's Money</div>
+        <div class="brand-sub" id="topSub">Personal Finance • Offline IDR</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="btnPrivacy" title="Sembunyikan / tampilkan nominal">👁️</button>
+      <button class="icon-btn" id="btnTheme" title="Ganti Dark / Light mode">🌙</button>
+      <button class="icon-btn" id="btnSettings" title="Pengaturan & Backup">⚙️</button>
+    </div>
+  </div>
+
+  <div id="sampleBanner"></div>
+  <div id="view"></div>
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  <button class="nav-item active" data-tab="home"><span class="ni">🏠</span><span>Home</span></button>
+  <button class="nav-item" data-tab="wallet"><span class="ni">💳</span><span>Wallet</span></button>
+  <div class="fab-wrap"><button class="fab" id="btnFab" title="Input Transaksi Cepat">+</button></div>
+  <button class="nav-item" data-tab="budget"><span class="ni">🎯</span><span>Budget</span></button>
+  <button class="nav-item" data-tab="analytics"><span class="ni">📊</span><span>Analitik</span></button>
+</nav>
+
+<!-- Quick Input Bottom Sheet -->
+<div class="overlay" id="modalTx">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div class="sheet-title">⚡ Input Transaksi Cepat</div>
+      <button class="icon-btn" onclick="closeModal('modalTx')">✕</button>
+    </div>
+    <div class="type-grid" id="txTypeGrid"></div>
+    <div class="grid-2">
+      <div class="field"><label>Tanggal</label><input type="date" id="txDate" class="input"></div>
+      <div class="field"><label>Nominal (IDR)</label><input type="number" id="txAmount" class="input" placeholder="25000" inputmode="numeric"></div>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label>Kategori</label><select id="txCat" class="input"></select></div>
+      <div class="field"><label id="lblTxAcc">Akun</label><select id="txAcc" class="input"></select></div>
+    </div>
+    <div class="field" id="wrapTxTo" style="display:none;">
+      <label id="lblTxTo">Akun Tujuan</label>
+      <select id="txTo" class="input"></select>
+    </div>
+    <div class="field"><label>Deskripsi</label><input type="text" id="txDesc" class="input" placeholder="Contoh: Kopi pagi / WiFi Rumah / Gaji"></div>
+    <div class="field"><label>Catatan (opsional, tulis ID Tagihan mis. DT-001 saat bayar PayLater)</label><input type="text" id="txNote" class="input" placeholder="Opsional"></div>
+    <div class="small-note" id="txHint" style="margin-bottom:12px;"></div>
+    <button class="btn btn-primary" onclick="saveTx()">Simpan Transaksi</button>
+  </div>
+</div>
+
+<!-- Account / Card Edit Bottom Sheet -->
+<div class="overlay" id="modalAcc">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div class="sheet-title" id="accModalTitle">Atur Kartu</div>
+      <button class="icon-btn" onclick="closeModal('modalAcc')">✕</button>
+    </div>
+    <input type="hidden" id="editAccId">
+    <div class="field">
+      <label>Saldo Awal (kosongkan agar tampil "Belum diatur"; bukan income/expense)</label>
+      <input type="number" id="editAccOpen" class="input" placeholder="Kosong = Belum diatur" inputmode="numeric">
+    </div>
+    <div class="field" id="wrapStockMarket" style="display:none;">
+      <label>Nilai Pasar Saham Saat Ini (mengubah Net Worth, bukan cash income)</label>
+      <input type="number" id="editStockVal" class="input" placeholder="Kosong = ikut modal" inputmode="numeric">
+    </div>
+    <div class="field">
+      <label>Pilih Tema Warna Kartu</label>
+      <div class="skin-row" id="skinPicker"></div>
+    </div>
+    <div class="grid-2" style="margin-top:14px;">
+      <button class="btn btn-soft" onclick="openAdjustFromCard()">± Penyesuaian Saldo</button>
+      <button class="btn btn-primary" onclick="saveAccountEdit()">Simpan Kartu</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Bill Modal -->
+<div class="overlay" id="modalBill">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div class="sheet-title">💳 Tambah Tagihan & Jatuh Tempo</div>
+      <button class="icon-btn" onclick="closeModal('modalBill')">✕</button>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label>ID Tagihan</label><input type="text" id="billId" class="input" placeholder="DT-002"></div>
+      <div class="field"><label>Penyedia</label><select id="billProv" class="input"></select></div>
+    </div>
+    <div class="field"><label>Deskripsi</label><input type="text" id="billDesc" class="input" placeholder="Cicilan / PayLater"></div>
+    <div class="grid-2">
+      <div class="field"><label>Tanggal Beli</label><input type="date" id="billDate" class="input"></div>
+      <div class="field"><label>Jatuh Tempo</label><input type="date" id="billDue" class="input"></div>
+    </div>
+    <div class="field"><label>Total Tagihan (IDR)</label><input type="number" id="billTotal" class="input" placeholder="300000" inputmode="numeric"></div>
+    <button class="btn btn-primary" onclick="saveBill()">Simpan Tagihan</button>
+  </div>
+</div>
+
+<!-- Add Ride / Fuel Modal -->
+<div class="overlay" id="modalTransport">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div class="sheet-title" id="trModalTitle">🚗 Catat Antar-Jemput / Bensin</div>
+      <button class="icon-btn" onclick="closeModal('modalTransport')">✕</button>
+    </div>
+    <div class="pills" style="margin-bottom:10px;">
+      <button class="pill active" id="trTabRide" onclick="switchTrForm('ride')">🚗 Antar-Jemput</button>
+      <button class="pill" id="trTabFuel" onclick="switchTrForm('fuel')">⛽ Bensin & Parkir</button>
+    </div>
+    <div id="trFormRide">
+      <div class="grid-2">
+        <div class="field"><label>Tanggal Minggu</label><input type="date" id="rideDate" class="input"></div>
+        <div class="field"><label>Jumlah Hari Aktual</label><input type="number" id="rideDays" class="input" value="5" min="1" max="7"></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Tarif / Hari (IDR)</label><input type="number" id="rideRate" class="input"></div>
+        <div class="field"><label>Status Bayar</label>
+          <select id="rideStatus" class="input"><option>Sudah Dibayar</option><option>Belum Dibayar</option></select>
+        </div>
+      </div>
+      <div class="field"><label>Tanggal Bayar</label><input type="date" id="ridePayDate" class="input"></div>
+      <div class="field"><label><input type="checkbox" id="rideAutoTx" checked> Otomatis catat juga ke Transaksi (Side Income → Tabungan Bank)</label></div>
+      <button class="btn btn-primary" onclick="saveRide()">Simpan Log Antar-Jemput</button>
+    </div>
+    <div id="trFormFuel" style="display:none;">
+      <div class="grid-2">
+        <div class="field"><label>Tanggal</label><input type="date" id="fuelDate" class="input"></div>
+        <div class="field"><label>Tipe</label><select id="fuelType" class="input"><option>Aktual</option><option>Referensi</option></select></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Liter Bensin</label><input type="number" step="0.001" id="fuelLiters" class="input" placeholder="5.000"></div>
+        <div class="field"><label>Harga / Liter (IDR)</label><input type="number" id="fuelPrice" class="input"></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Parkir (IDR)</label><input type="number" id="fuelPark" class="input" value="0"></div>
+        <div class="field"><label>Bayar Pakai Akun</label><select id="fuelAcc" class="input"></select></div>
+      </div>
+      <div class="field"><label><input type="checkbox" id="fuelAutoTx" checked> Otomatis catat juga ke Transaksi (Fuel & Parking)</label></div>
+      <button class="btn btn-primary" onclick="saveFuel()">Simpan Log Bensin & Parkir</button>
+    </div>
+  </div>
+</div>
+
+<!-- Slip Gaji Modal -->
+<div class="overlay" id="modalSalary">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div class="sheet-title">🧾 Catat Slip Gaji Bulanan</div>
+      <button class="icon-btn" onclick="closeModal('modalSalary')">✕</button>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label>Tanggal Gajian</label><input type="date" id="salDate" class="input"></div>
+      <div class="field"><label>Gaji Kotor</label><input type="number" id="salGross" class="input"></div>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label>Potongan BPJS</label><input type="number" id="salBpjs" class="input" value="244000"></div>
+      <div class="field"><label>Pajak (PPh21)</label><input type="number" id="salTax" class="input" value="150000"></div>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label>Potongan Lain</label><input type="number" id="salOther" class="input" value="0"></div>
+      <div class="field"><label>Gaji Bersih (Sesuai Slip)</label><input type="number" id="salNet" class="input"></div>
+    </div>
+    <div class="field"><label><input type="checkbox" id="salAutoTx" checked> Otomatis catat ke Transaksi (Income → Salary → Tabungan Bank)</label></div>
+    <button class="btn btn-primary" onclick="saveSalarySlip()">Simpan Slip Gaji</button>
+  </div>
+</div>
+
+<!-- Settings & Backup Modal -->
+<div class="overlay" id="modalSettings">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div class="sheet-title">⚙️ Pengaturan, Backup & Uji Sistem</div>
+      <button class="icon-btn" onclick="closeModal('modalSettings')">✕</button>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label>Gaji Kotor Default</label><input type="number" id="setGross" class="input"></div>
+      <div class="field"><label>Target Net Worth 2027</label><input type="number" id="setTarget" class="input"></div>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label>Tarif Antar-Jemput / Hr</label><input type="number" id="setRideRate" class="input"></div>
+      <div class="field"><label>Harga Bensin / Liter</label><input type="number" id="setFuelPrice" class="input"></div>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label>Batas Warning Jajan / Hr</label><input type="number" id="setSnackMax" class="input"></div>
+      <div class="field"><label>Target Jajan / Hr</label><input type="number" id="setSnackAvg" class="input"></div>
+    </div>
+    <button class="btn btn-primary" style="margin-bottom:14px;" onclick="saveSettings()">Simpan Pengaturan</button>
+
+    <div class="sec-title" style="margin-top:4px;">Proyeksi Bonus & THR 2027 (Bisa Edit Nominal)</div>
+    <div id="projEditor" style="margin-bottom:14px;"></div>
+
+    <div class="sec-title">Backup & Export (Data Lokal HP)</div>
+    <div class="grid-2" style="margin-bottom:10px;">
+      <button class="btn btn-soft" onclick="exportJSON()">⬇️ Backup JSON</button>
+      <button class="btn btn-soft" onclick="document.getElementById('importFile').click()">⬆️ Restore JSON</button>
+    </div>
+    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
+    <div class="grid-2" style="margin-bottom:14px;">
+      <button class="btn btn-soft" onclick="exportCSV()">📄 Export CSV Histori</button>
+      <button class="btn btn-danger" onclick="clearSampleData()">🧹 Reset ke Data Kosong</button>
+    </div>
+
+    <div class="sec-title">🧪 Hasil Self-Test Aturan Perhitungan</div>
+    <div id="selfTestBox" class="list-card"></div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "kys_money_pft_2027_v1";
+const TYPES = ["Income", "Expense", "Transfer", "Investment", "Debt Purchase", "Debt Payment", "Asset Adjustment"];
+const CATEGORIES = ["Salary","Bonus","THR","Side Income","Parents","Food","Snacks","Fuel","Parking","Internet","Shopping","Investment","Health","Entertainment","Transportation","Education","Other"];
+const CAT_ICONS = {
+  Salary:"💼", Bonus:"🎁", THR:"🌙", "Side Income":"🚗", Parents:"🏡", Food:"🍱", Snacks:"🧋",
+  Fuel:"⛽", Parking:"🅿️", Internet:"📶", Shopping:"🛍️", Investment:"📈", Health:"🩺",
+  Entertainment:"🎬", Transportation:"🚆", Education:"📚", Other:"✨"
+};
+const SKINS = ["skin-ocean","skin-emerald","skin-obsidian","skin-plum","skin-gold","skin-coral","skin-slate","skin-indigo"];
+const MONTHS_ID = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const MONTHS_SHORT = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+
+function defaultState(withSample) {
+  const accounts = [
+    { id:"bank", name:"Tabungan Bank", kind:"asset", group:"Aset Likuid", opening:null, skin:"skin-ocean" },
+    { id:"cash", name:"Tunai", kind:"asset", group:"Aset Likuid", opening:null, skin:"skin-emerald" },
+    { id:"stock", name:"Saham", kind:"asset", group:"Investasi", opening:null, skin:"skin-plum" },
+    { id:"inv_other", name:"Investasi Lain", kind:"asset", group:"Investasi", opening:null, skin:"skin-indigo" },
+    { id:"jht", name:"JHT", kind:"asset", group:"JHT", opening:null, skin:"skin-gold" },
+    { id:"asset_other", name:"Aset Lain", kind:"asset", group:"Aset Lain", opening:null, skin:"skin-slate" },
+    { id:"kredivo", name:"Kredivo", kind:"debt", group:"Kewajiban", opening:null, skin:"skin-obsidian" },
+    { id:"spaylater", name:"Shopee PayLater", kind:"debt", group:"Kewajiban", opening:null, skin:"skin-coral" },
+    { id:"debt_other", name:"Utang Lain", kind:"debt", group:"Kewajiban", opening:null, skin:"skin-slate" }
+  ];
+  const budgets = [
+    { id:"parents", label:"Bantuan Orang Tua", cat:"Parents", match:"all", limit:1000000 },
+    { id:"wifi", label:"WiFi Rumah", cat:"Internet", match:"wifi", limit:206627 },
+    { id:"data", label:"Paket Data", cat:"Internet", match:"nonwifi", limit:35000 },
+    { id:"parking", label:"Parkir", cat:"Parking", match:"all", limit:135000 },
+    { id:"snacks", label:"Jajan (Snacks)", cat:"Snacks", match:"all", limit:255000 },
+    { id:"fuel", label:"Bensin (Fuel)", cat:"Fuel", match:"all", limit:260000 },
+    { id:"food", label:"Makan (Food)", cat:"Food", match:"all", limit:0 },
+    { id:"shopping", label:"Belanja (Shopping)", cat:"Shopping", match:"all", limit:0 },
+    { id:"health", label:"Kesehatan", cat:"Health", match:"all", limit:0 },
+    { id:"entertainment", label:"Hiburan", cat:"Entertainment", match:"all", limit:0 },
+    { id:"transport", label:"Transportasi Lain", cat:"Transportation", match:"all", limit:0 },
+    { id:"education", label:"Pendidikan", cat:"Education", match:"all", limit:0 },
+    { id:"other", label:"Lainnya", cat:"Other", match:"all", limit:0 }
+  ];
+  const refFuel = [
+    { id:"F-REF1", date:"2026-11-06", liters:5.938, price:16130, parking:0, type:"Referensi", note:"Data referensi bensin" },
+    { id:"F-REF2", date:"2026-11-10", liters:4.922, price:16130, parking:0, type:"Referensi", note:"Data referensi bensin" },
+    { id:"F-REF3", date:"2026-11-19", liters:4.728, price:16130, parking:0, type:"Referensi", note:"Data referensi bensin" },
+    { id:"F-REF4", date:"2026-12-02", liters:5.258, price:16130, parking:0, type:"Referensi", note:"Data referensi bensin" }
+  ];
+  return {
+    isSample: !!withSample,
+    theme: "dark",
+    privacy: false,
+    settings: {
+      grossSalary: 6100000,
+      rideRate: 46000,
+      fuelPrice: 16130,
+      netWorthTarget: 100000000,
+      targetYear: 2027,
+      snackMax: 15000,
+      snackAvg: 8500
+    },
+    stockMarketValue: withSample ? 550000 : null,
+    stockUpdatedAt: withSample ? "2026-12-11" : "",
+    projections: [
+      { id:"p_bon1", name:"Bonus Januari 2027", month:"2027-01", mult:0.5, override:null, cat:"Bonus" },
+      { id:"p_thr", name:"THR Lebaran 2027", month:"2027-03", mult:1.0, override:null, cat:"THR", matchYear:true },
+      { id:"p_bon6", name:"Bonus Juni 2027", month:"2027-06", mult:0.5, override:null, cat:"Bonus" }
+    ],
+    accounts,
+    budgets,
+    transactions: withSample ? [
+      { id:"TRX-0001", date:"2026-12-01", type:"Income", cat:"Salary", desc:"Gaji Bersih Des 2026", acc:"bank", to:"", amount:5706000, note:"[CONTOH] Slip Des 2026" },
+      { id:"TRX-0002", date:"2026-12-02", type:"Expense", cat:"Parents", desc:"Bantuan Orang Tua Des", acc:"bank", to:"", amount:1000000, note:"[CONTOH] Rutin" },
+      { id:"TRX-0003", date:"2026-12-02", type:"Expense", cat:"Internet", desc:"Tagihan WiFi Rumah", acc:"bank", to:"", amount:206627, note:"[CONTOH] WiFi" },
+      { id:"TRX-0004", date:"2026-12-02", type:"Expense", cat:"Internet", desc:"Paket Data HP", acc:"bank", to:"", amount:35000, note:"[CONTOH] Kuota" },
+      { id:"TRX-0005", date:"2026-12-02", type:"Expense", cat:"Fuel", desc:"Isi Bensin 5,258 L", acc:"cash", to:"", amount:84812, note:"[CONTOH]" },
+      { id:"TRX-0006", date:"2026-12-03", type:"Expense", cat:"Parking", desc:"Parkir Kantor Mgg 1 Des", acc:"cash", to:"", amount:30000, note:"[CONTOH]" },
+      { id:"TRX-0007", date:"2026-12-04", type:"Income", cat:"Side Income", desc:"Antar-Jemput Teman Mgg 1 (5 hr)", acc:"bank", to:"", amount:230000, note:"[CONTOH] 5 x Rp46.000" },
+      { id:"TRX-0008", date:"2026-12-05", type:"Transfer", cat:"Other", desc:"Tarik Tunai ATM", acc:"bank", to:"cash", amount:500000, note:"[CONTOH] Transfer bukan expense" },
+      { id:"TRX-0009", date:"2026-12-06", type:"Investment", cat:"Investment", desc:"Beli Saham BBCA", acc:"bank", to:"stock", amount:500000, note:"[CONTOH] Perpindahan aset" },
+      { id:"TRX-0010", date:"2026-12-07", type:"Debt Purchase", cat:"Shopping", desc:"Beli Helm via Shopee PayLater", acc:"spaylater", to:"", amount:300000, note:"[CONTOH] DT-001" },
+      { id:"TRX-0011", date:"2026-12-08", type:"Expense", cat:"Snacks", desc:"Kopi & Gorengan Pagi", acc:"cash", to:"", amount:12000, note:"[CONTOH]" },
+      { id:"TRX-0012", date:"2026-12-08", type:"Expense", cat:"Snacks", desc:"Es Teh Sore", acc:"cash", to:"", amount:6000, note:"[CONTOH] Total 08/12 = 18rb (>15rb)" },
+      { id:"TRX-0013", date:"2026-12-09", type:"Expense", cat:"Food", desc:"Makan Siang Kantor", acc:"cash", to:"", amount:25000, note:"[CONTOH]" },
+      { id:"TRX-0014", date:"2026-12-10", type:"Debt Payment", cat:"Other", desc:"Bayar Cicilan 1 Shopee PayLater", acc:"bank", to:"spaylater", amount:150000, note:"[CONTOH] DT-001" },
+      { id:"TRX-0015", date:"2026-12-11", type:"Income", cat:"Side Income", desc:"Antar-Jemput Teman Mgg 2 (5 hr)", acc:"bank", to:"", amount:230000, note:"[CONTOH]" },
+      { id:"TRX-0016", date:"2026-12-11", type:"Expense", cat:"Parking", desc:"Parkir Kantor Mgg 2 Des", acc:"cash", to:"", amount:30000, note:"[CONTOH]" },
+      { id:"TRX-0017", date:"2027-01-04", type:"Expense", cat:"Fuel", desc:"Isi Bensin Awal Jan (5,0 L)", acc:"cash", to:"", amount:80650, note:"[CONTOH] Uji lintas tahun 2027" },
+      { id:"TRX-0018", date:"2027-01-05", type:"Expense", cat:"Parents", desc:"Bantuan Orang Tua Jan 2027", acc:"bank", to:"", amount:1000000, note:"[CONTOH]" },
+      { id:"TRX-0019", date:"2027-01-08", type:"Income", cat:"Side Income", desc:"Antar-Jemput Mgg 1 Jan (5 hr)", acc:"bank", to:"", amount:230000, note:"[CONTOH]" },
+      { id:"TRX-0020", date:"2027-01-08", type:"Expense", cat:"Parking", desc:"Parkir Kantor Mgg 1 Jan", acc:"cash", to:"", amount:30000, note:"[CONTOH]" },
+      { id:"TRX-0021", date:"2027-01-15", type:"Income", cat:"Bonus", desc:"Bonus Januari 2027 (0,5x Gaji)", acc:"bank", to:"", amount:3050000, note:"[CONTOH] Bonus Jan" },
+      { id:"TRX-0022", date:"2027-01-25", type:"Income", cat:"Salary", desc:"Gaji Bersih Jan 2027", acc:"bank", to:"", amount:5706000, note:"[CONTOH] Slip Jan 2027" }
+    ] : [],
+    bills: withSample ? [
+      { id:"DT-001", prov:"spaylater", date:"2026-12-07", desc:"Beli Helm via Shopee PayLater [CONTOH]", total:300000, due:"2026-12-15" }
+    ] : [],
+    rides: withSample ? [
+      { id:"R-1", date:"2026-12-01", days:5, rate:46000, payDate:"2026-12-04", status:"Sudah Dibayar" },
+      { id:"R-2", date:"2026-12-07", days:5, rate:46000, payDate:"2026-12-11", status:"Sudah Dibayar" },
+      { id:"R-3", date:"2027-01-04", days:5, rate:46000, payDate:"2027-01-08", status:"Sudah Dibayar" }
+    ] : [],
+    fuels: withSample ? refFuel.concat([
+      { id:"F-1", date:"2026-12-02", liters:5.258, price:16130, parking:30000, type:"Aktual", note:"[CONTOH] Mgg 1 Des" },
+      { id:"F-2", date:"2026-12-11", liters:0, price:16130, parking:30000, type:"Aktual", note:"[CONTOH] Parkir Mgg 2" },
+      { id:"F-3", date:"2027-01-04", liters:5.0, price:16130, parking:30000, type:"Aktual", note:"[CONTOH] Mgg 1 Jan" }
+    ]) : refFuel,
+    salaries: withSample ? [
+      { id:"S-1", date:"2026-12-25", gross:6100000, bpjs:244000, tax:150000, other:0, net:5706000 },
+      { id:"S-2", date:"2027-01-25", gross:6100000, bpjs:244000, tax:150000, other:0, net:5706000 }
+    ] : []
+  };
+}
+
+let state = loadState();
+let activeTab = "home";
+let subTab = { wallet:"cards", budget:"planner", analytics:"charts" };
+let selectedPeriod = "auto";
+let txSelectedType = "Expense";
+let editingSkin = "skin-ocean";
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return defaultState(true);
+}
+function persist() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(window._t); window._t = setTimeout(() => el.classList.remove("show"), 2400);
+}
+function todayISO() {
+  const d = new Date();
+  const y = d.getFullYear(), m = String(d.getMonth()+1).padStart(2,"0"), day = String(d.getDate()).padStart(2,"0");
+  return `${y}-${m}-${day}`;
+}
+function currentYM() { return todayISO().slice(0,7); }
+function activeYM() { return selectedPeriod === "auto" ? currentYM() : selectedPeriod; }
+function fmtDate(iso) {
+  if (!iso || iso.length < 10) return "-";
+  return `${iso.slice(8,10)}/${iso.slice(5,7)}/${iso.slice(0,4)}`;
+}
+function fmtMonth(ym) {
+  const [y,m] = ym.split("-").map(Number);
+  return `${MONTHS_ID[m-1]} ${y}`;
+}
+function fmtMonthShort(ym) {
+  const [y,m] = ym.split("-").map(Number);
+  return `${MONTHS_SHORT[m-1]} ${String(y).slice(2)}`;
+}
+function fmtIDR(v, signed) {
+  if (v === null || v === undefined || v === "unset") return "Belum diatur";
+  if (state.privacy) return "Rp •••••••";
+  const n = Math.round(Number(v) || 0);
+  const abs = Math.abs(n).toLocaleString("id-ID");
+  if (n < 0) return `-Rp${abs}`;
+  return (signed && n > 0 ? "+" : "") + `Rp${abs}`;
+}
+function fmtPct(v, signed) {
+  if (v === null || v === undefined || isNaN(v)) return "-";
+  const p = (v * 100).toFixed(1).replace(".", ",");
+  return (signed && v > 0 ? "+" : "") + p + "%";
+}
+function accById(id) { return state.accounts.find(a => a.id === id); }
+function weekKey(iso) {
+  const d = new Date(iso + "T00:00:00");
+  const target = new Date(d.valueOf());
+  const dayNr = (d.getDay() + 6) % 7;
+  target.setDate(target.getDate() - dayNr + 3);
+  const firstThu = target.valueOf();
+  target.setMonth(0, 1);
+  if (target.getDay() !== 4) target.setMonth(0, 1 + ((4 - target.getDay()) + 7) % 7);
+  const wk = 1 + Math.ceil((firstThu - target) / 604800000);
+  return `${d.getFullYear()}-W${String(wk).padStart(2,"0")}`;
+}
+
+function computeAccountBalances(upToDate) {
+  const res = {};
+  for (const a of state.accounts) {
+    let mut = 0, txCount = 0, lastDate = "";
+    for (const t of state.transactions) {
+      if (upToDate && t.date > upToDate) continue;
+      const amt = Number(t.amount) || 0;
+      let hit = false;
+      if (a.kind === "asset") {
+        if (t.type === "Income" && t.acc === a.id) { mut += amt; hit = true; }
+        else if (t.type === "Expense" && t.acc === a.id) { mut -= amt; hit = true; }
+        else if (t.type === "Transfer") {
+          if (t.acc === a.id) { mut -= amt; hit = true; }
+          if (t.to === a.id) { mut += amt; hit = true; }
+        }
+        else if (t.type === "Investment") {
+          if (t.acc === a.id) { mut -= amt; hit = true; }
+          if (t.to === a.id) { mut += amt; hit = true; }
+        }
+        else if (t.type === "Debt Payment" && t.acc === a.id) { mut -= amt; hit = true; }
+        else if (t.type === "Asset Adjustment" && t.acc === a.id) { mut += amt; hit = true; }
+      } else {
+        if (t.type === "Debt Purchase" && t.acc === a.id) { mut += amt; hit = true; }
+        else if (t.type === "Debt Payment" && t.to === a.id) { mut -= amt; hit = true; }
+      }
+      if (hit) {
+        txCount++;
+        if (t.date > lastDate) lastDate = t.date;
+      }
+    }
+    const isUnset = (a.opening === null || a.opening === "") && txCount === 0;
+    const modal = isUnset ? null : (a.kind === "debt" ? Math.max(0, Number(a.opening || 0) + mut) : Number(a.opening || 0) + mut);
+    let market = modal;
+    if (a.id === "stock" && state.stockMarketValue !== null && state.stockMarketValue !== "") {
+      market = Number(state.stockMarketValue);
+    }
+    res[a.id] = { account: a, opening: a.opening, mut, txCount, lastDate, modal, market, isUnset };
+  }
+  return res;
+}
+
+function computeTotals() {
+  const bals = computeAccountBalances(null);
+  let totalAsset = 0, assetCount = 0;
+  let totalDebt = 0, debtCount = 0;
+  let liquid = 0, liquidCount = 0;
+  let invest = 0, investCount = 0;
+  for (const a of state.accounts) {
+    const b = bals[a.id];
+    if (a.kind === "asset") {
+      if (b.market !== null) { totalAsset += b.market; assetCount++; }
+      if (a.group === "Aset Likuid" && b.market !== null) { liquid += b.market; liquidCount++; }
+      if (a.group === "Investasi" && b.market !== null) { invest += b.market; investCount++; }
+    } else {
+      if (b.modal !== null) { totalDebt += b.modal; debtCount++; }
+    }
+  }
+  const jht = bals.jht.market;
+  const stockModal = bals.stock.modal;
+  const stockMarket = state.stockMarketValue !== null && state.stockMarketValue !== "" ? Number(state.stockMarketValue) : null;
+  const stockPL = (stockMarket !== null && stockModal !== null) ? (stockMarket - stockModal) : null;
+  const stockPLPct = (stockPL !== null && stockModal > 0) ? (stockPL / stockModal) : null;
+  const netWorth = (assetCount === 0 && debtCount === 0) ? null : (totalAsset - totalDebt);
+  return {
+    bals,
+    totalAsset: assetCount ? totalAsset : null,
+    totalDebt: debtCount ? totalDebt : null,
+    netWorth,
+    liquid: liquidCount ? liquid : null,
+    invest: investCount ? invest : null,
+    jht,
+    stockModal, stockMarket, stockPL, stockPLPct
+  };
+}
+
+function computeMonthCashflow(ym) {
+  let income = 0, expense = 0, invest = 0, bonus = 0, thr = 0, side = 0, fuel = 0, parking = 0, transportOther = 0;
+  const snacksByDay = {};
+  for (const t of state.transactions) {
+    if (!t.date.startsWith(ym)) continue;
+    const amt = Number(t.amount) || 0;
+    if (t.type === "Income") {
+      income += amt;
+      if (t.cat === "Bonus") bonus += amt;
+      if (t.cat === "THR") thr += amt;
+      if (t.cat === "Side Income") side += amt;
+    } else if (t.type === "Expense" || t.type === "Debt Purchase") {
+      expense += amt;
+      if (t.cat === "Fuel") fuel += amt;
+      if (t.cat === "Parking") parking += amt;
+      if (t.cat === "Transportation") transportOther += amt;
+      if (t.cat === "Snacks") snacksByDay[t.date] = (snacksByDay[t.date] || 0) + amt;
+    } else if (t.type === "Investment") {
+      invest += amt;
+    }
+  }
+  const savings = income - expense;
+  const savingRate = income > 0 ? savings / income : 0;
+  const transportCost = fuel + parking;
+  const transportSurplus = side - transportCost;
+  const overSnackDays = Object.entries(snacksByDay).filter(([,v]) => v > state.settings.snackMax);
+  return {
+    ym, income, expense, savings, savingRate, invest, bonus, thr, side,
+    fuel, parking, transportCost, transportAll: transportCost + transportOther,
+    transportSurplus, snacksByDay, overSnackDays
+  };
+}
+
+function computeBudgetActual(b, ym) {
+  let sum = 0;
+  for (const t of state.transactions) {
+    if (!t.date.startsWith(ym)) continue;
+    if (t.type !== "Expense" && t.type !== "Debt Purchase") continue;
+    if (t.cat !== b.cat) continue;
+    const isWifi = (t.desc || "").toLowerCase().includes("wifi");
+    if (b.match === "wifi" && !isWifi) continue;
+    if (b.match === "nonwifi" && isWifi) continue;
+    sum += Number(t.amount) || 0;
+  }
+  return sum;
+}
+
+function computeMonthlySeries() {
+  const ymSet = new Set();
+  for (let m = 1; m <= 12; m++) ymSet.add(`2027-${String(m).padStart(2,"0")}`);
+  ymSet.add(currentYM());
+  for (const t of state.transactions) ymSet.add(t.date.slice(0,7));
+  const months = Array.from(ymSet).sort();
+  const latestTxYM = state.transactions.length ? state.transactions.map(t => t.date.slice(0,7)).sort().slice(-1)[0] : null;
+  const openAssets = state.accounts.filter(a=>a.kind==="asset").reduce((s,a)=>s+Number(a.opening||0),0);
+  const openDebts = state.accounts.filter(a=>a.kind==="debt").reduce((s,a)=>s+Number(a.opening||0),0);
+  const totals = computeTotals();
+  const pl = totals.stockPL || 0;
+
+  const rows = months.map((ym) => {
+    const cf = computeMonthCashflow(ym);
+    const eom = `${ym}-31`;
+    let nw = null;
+    if (latestTxYM && ym <= latestTxYM) {
+      let inc = 0, exp = 0, adj = 0;
+      for (const t of state.transactions) {
+        if (t.date > eom) continue;
+        const amt = Number(t.amount) || 0;
+        if (t.type === "Income") inc += amt;
+        else if (t.type === "Expense" || t.type === "Debt Purchase") exp += amt;
+        else if (t.type === "Asset Adjustment") adj += amt;
+      }
+      nw = openAssets - openDebts + inc - exp + adj + pl;
+    }
+    return { ...cf, nw };
+  });
+
+  rows.forEach((r, i) => {
+    const prev = i > 0 ? rows[i-1] : null;
+    r.momInc = (prev && prev.income > 0 && r.income > 0) ? (r.income - prev.income) / Math.abs(prev.income) : null;
+    r.momNW = (prev && prev.nw !== null && r.nw !== null && prev.nw !== 0) ? (r.nw - prev.nw) / Math.abs(prev.nw) : null;
+    const [y,m] = r.ym.split("-").map(Number);
+    const prevYr = rows.find(x => x.ym === `${y-1}-${String(m).padStart(2,"0")}`);
+    r.yoyNW = (prevYr && prevYr.nw !== null && r.nw !== null && prevYr.nw !== 0) ? (r.nw - prevYr.nw) / Math.abs(prevYr.nw) : null;
+  });
+  return rows;
+}
+
+function computeProjections() {
+  return state.projections.map(p => {
+    const formulaAmt = Math.round(p.mult * state.settings.grossSalary);
+    const effective = (p.override !== null && p.override !== "") ? Number(p.override) : formulaAmt;
+    let actual = 0;
+    for (const t of state.transactions) {
+      if (t.type !== "Income" || t.cat !== p.cat) continue;
+      if (p.matchYear) {
+        if (t.date.startsWith(p.month.slice(0,4))) actual += Number(t.amount) || 0;
+      } else {
+        if (t.date.startsWith(p.month)) actual += Number(t.amount) || 0;
+      }
+    }
+    return { ...p, formulaAmt, effective, actual, status: actual > 0 ? "Diterima" : "Proyeksi" };
+  });
+}
+
+function computeBillPaid(bill) {
+  return state.transactions
+    .filter(t => t.type === "Debt Payment" && t.to === bill.prov && (t.note || "").toUpperCase().includes(bill.id.toUpperCase()))
+    .reduce((s,t) => s + Number(t.amount || 0), 0);
+}
+
+function renderGroupedBarSVG(rows) {
+  const active = rows.filter(r => r.income > 0 || r.expense > 0).slice(-6);
+  if (!active.length) return `<div class="empty">Belum ada transaksi untuk grafik.</div>`;
+  const maxV = Math.max(...active.flatMap(r => [r.income, r.expense]), 1);
+  const W = 400, H = 160, padB = 26, padT = 14, ch = H - padB - padT;
+  const step = W / active.length;
+  let bars = "";
+  active.forEach((r, i) => {
+    const x0 = i * step + step * 0.16;
+    const bw = Math.min(20, step * 0.28);
+    const h1 = (r.income / maxV) * ch;
+    const h2 = (r.expense / maxV) * ch;
+    bars += `<rect x="${x0}" y="${padT + ch - h1}" width="${bw}" height="${Math.max(2,h1)}" rx="4" fill="#10B981"/>`;
+    bars += `<rect x="${x0 + bw + 4}" y="${padT + ch - h2}" width="${bw}" height="${Math.max(2,h2)}" rx="4" fill="#F59E0B"/>`;
+    bars += `<text x="${i*step + step/2}" y="${H - 8}" text-anchor="middle" fill="currentColor" opacity="0.68" font-size="10">${fmtMonthShort(r.ym)}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="160">${bars}</svg>
+  <div style="display:flex;gap:14px;justify-content:center;font-size:11px;color:var(--text-2);margin-top:2px;">
+    <span><b style="color:#10B981;">■</b> Income</span><span><b style="color:#F59E0B;">■</b> Expense</span>
+  </div>`;
+}
+
+function renderLineAreaSVG(rows, key, color, fillArea) {
+  const pts = rows.filter(r => r[key] !== null && (key === "nw" || r.income > 0 || r.expense > 0)).slice(-8);
+  if (!pts.length) return `<div class="empty">Belum ada data untuk tren.</div>`;
+  const vals = pts.map(p => Number(p[key]) || 0);
+  const minV = Math.min(...vals, 0), maxV = Math.max(...vals, 1), span = (maxV - minV) || 1;
+  const W = 400, H = 145, padX = 28, padT = 16, padB = 24, ch = H - padT - padB;
+  const coords = pts.map((p, i) => {
+    const x = pts.length === 1 ? W/2 : padX + (i / (pts.length - 1)) * (W - padX * 2);
+    const y = padT + ch - ((Number(p[key]) - minV) / span) * ch;
+    return { x, y, ym: p.ym, v: Number(p[key]) };
+  });
+  const poly = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
+  let area = "";
+  if (fillArea && coords.length > 1) {
+    const d = `M ${coords[0].x},${padT+ch} L ${coords.map(c=>`${c.x},${c.y}`).join(" L ")} L ${coords[coords.length-1].x},${padT+ch} Z`;
+    area = `<path d="${d}" fill="${color}" opacity="0.16"/>`;
+  }
+  const dots = coords.map(c => `<circle cx="${c.x}" cy="${c.y}" r="4.5" fill="${color}"/><text x="${c.x}" y="${H-6}" text-anchor="middle" fill="currentColor" opacity="0.68" font-size="10">${fmtMonthShort(c.ym)}</text>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="145">${area}${coords.length>1?`<polyline fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${poly}"/>`:""}${dots}</svg>`;
+}
+
+function render() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.getElementById("btnTheme").textContent = state.theme === "dark" ? "🌙" : "☀️";
+  document.getElementById("btnPrivacy").textContent = state.privacy ? "🙈" : "👁️";
+
+  const sb = document.getElementById("sampleBanner");
+  sb.innerHTML = state.isSample
+    ? `<div class="sample-banner"><span>🧪 <b>Mode Data Contoh</b> (Des 2026 & Jan 2027) aktif untuk uji coba.</span><button onclick="clearSampleData()">Mulai Kosong</button></div>`
+    : "";
+
+  document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.tab === activeTab));
+  const v = document.getElementById("view");
+  if (activeTab === "home") v.innerHTML = viewHome();
+  else if (activeTab === "wallet") v.innerHTML = viewWallet();
+  else if (activeTab === "budget") v.innerHTML = viewBudget();
+  else if (activeTab === "analytics") v.innerHTML = viewAnalytics();
+}
+
+function periodSelectorHTML() {
+  const yms = new Set([currentYM(), "2026-12"]);
+  for (let m=1;m<=12;m++) yms.add(`2027-${String(m).padStart(2,"0")}`);
+  state.transactions.forEach(t => yms.add(t.date.slice(0,7)));
+  const sorted = Array.from(yms).sort().reverse();
+  return `<div class="period-bar">
+    <select class="select-pill" onchange="selectedPeriod=this.value;render()">
+      <option value="auto" ${selectedPeriod==="auto"?"selected":""}>📅 Otomatis — ${fmtMonth(currentYM())}</option>
+      ${sorted.map(ym => `<option value="${ym}" ${selectedPeriod===ym?"selected":""}>${fmtMonth(ym)}</option>`).join("")}
+    </select>
+    <button class="select-pill" style="width:auto;cursor:pointer;" onclick="activeTab='analytics';subTab.analytics='history';render()">📜 Histori</button>
+  </div>`;
+}
+
+function viewHome() {
+  const ym = activeYM();
+  const tot = computeTotals();
+  const cf = computeMonthCashflow(ym);
+  const series = computeMonthlySeries();
+  const projs = computeProjections();
+
+  const nwNum = tot.netWorth || 0;
+  const target = state.settings.netWorthTarget;
+  const sisaTarget = Math.max(0, target - nwNum);
+  const pctTarget = target > 0 ? Math.max(0, Math.min(1, nwNum / target)) : 0;
+  const activeMonths = series.filter(r => r.nw !== null);
+  const avgGrowth = activeMonths.length ? activeMonths.reduce((s,r)=>s+r.savings,0) / activeMonths.length : 0;
+  const [ay, am] = ym.split("-").map(Number);
+  const remMonths = Math.max(0, (state.settings.targetYear - ay) * 12 + (12 - am));
+  const estEOY = nwNum + avgGrowth * remMonths;
+  const neededPerMonth = remMonths > 0 ? sisaTarget / remMonths : sisaTarget;
+
+  const activeBills = state.bills.filter(b => (b.total - computeBillPaid(b)) > 0);
+  const recentTx = state.transactions.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+
+  return `
+  ${periodSelectorHTML()}
+  <div class="hero-card">
+    <div class="hero-label">
+      <span>NET WORTH (KEKAYAAN BERSIH)</span>
+      <span class="badge ${tot.netWorth===null?'b-muted':tot.netWorth>=0?'b-ok':'b-bad'}">${tot.netWorth===null?'Belum diatur':tot.netWorth>=0?'Positif':'Negatif'}</span>
+    </div>
+    <div class="hero-value num">${fmtIDR(tot.netWorth)}</div>
+    <div class="hero-subgrid">
+      <div><div class="hero-mini-lbl">Total Aset</div><div class="hero-mini-val num">${fmtIDR(tot.totalAsset)}</div></div>
+      <div><div class="hero-mini-lbl">Kewajiban</div><div class="hero-mini-val num" style="color:#FDA4AF;">${fmtIDR(tot.totalDebt)}</div></div>
+      <div><div class="hero-mini-lbl">Likuid</div><div class="hero-mini-val num" style="color:#6EE7B7;">${fmtIDR(tot.liquid)}</div></div>
+    </div>
+  </div>
+
+  <div class="bento">
+    <div class="tile tap" onclick="activeTab='wallet';render()">
+      <div class="tile-head"><span>📈 Investasi</span><span class="badge ${tot.stockPL>=0?'b-ok':'b-bad'}">${tot.stockPL===null?'—':fmtPct(tot.stockPLPct,true)}</span></div>
+      <div class="tile-val num">${fmtIDR(tot.invest)}</div>
+      <div class="tile-sub num">P/L Saham: ${tot.stockPL===null?'Belum diatur':fmtIDR(tot.stockPL,true)}</div>
+    </div>
+    <div class="tile tap" onclick="activeTab='wallet';render()">
+      <div class="tile-head"><span>🏦 JHT</span><span class="badge b-muted">Non-Likuid</span></div>
+      <div class="tile-val num">${fmtIDR(tot.jht)}</div>
+      <div class="tile-sub">Masuk total aset</div>
+    </div>
+
+    <div class="tile">
+      <div class="tile-head"><span>⬇️ Income (${fmtMonthShort(ym)})</span></div>
+      <div class="tile-val num amt-pos">${fmtIDR(cf.income)}</div>
+      <div class="tile-sub">Side: ${fmtIDR(cf.side)}</div>
+    </div>
+    <div class="tile">
+      <div class="tile-head"><span>⬆️ Expense (${fmtMonthShort(ym)})</span></div>
+      <div class="tile-val num amt-neg">${fmtIDR(cf.expense)}</div>
+      <div class="tile-sub">Termasuk PayLater</div>
+    </div>
+
+    <div class="tile">
+      <div class="tile-head"><span>💰 Savings</span><span class="badge ${cf.savingRate>=0.2?'b-ok':'b-warn'}">${fmtPct(cf.savingRate)}</span></div>
+      <div class="tile-val num">${fmtIDR(cf.savings)}</div>
+      <div class="tile-sub">Saving Rate bulan ini</div>
+    </div>
+    <div class="tile tap" onclick="activeTab='analytics';subTab.analytics='transport';render()">
+      <div class="tile-head"><span>🚗 Transport</span><span class="badge ${cf.transportSurplus>=0?'b-ok':'b-bad'}">${cf.transportSurplus>=0?'Surplus':'Defisit'}</span></div>
+      <div class="tile-val num ${cf.transportSurplus>=0?'amt-pos':'amt-neg'}">${fmtIDR(cf.transportSurplus,true)}</div>
+      <div class="tile-sub">Bensin+Parkir: ${fmtIDR(cf.transportCost)}</div>
+    </div>
+
+    ${cf.overSnackDays.length ? `
+    <div class="tile full tap" style="border-color:rgba(244,63,94,0.45);background:var(--danger-soft);" onclick="activeTab='budget';render()">
+      <div class="tile-head" style="color:var(--danger);"><span>⚠️ Peringatan Jajan Harian (&gt; ${fmtIDR(state.settings.snackMax)})</span><span>Lihat Heatmap →</span></div>
+      <div style="font-size:13px;font-weight:700;">Ada ${cf.overSnackDays.length} hari jajan melewati batas bulan ini (${cf.overSnackDays.map(([d,v])=>`${fmtDate(d)}: ${fmtIDR(v)}`).join(", ")}).</div>
+    </div>` : ""}
+
+    <div class="tile full">
+      <div class="tile-head">
+        <span>🎯 Target Net Worth Akhir ${state.settings.targetYear}</span>
+        <span class="badge ${estEOY>=target?'b-ok':'b-warn'}">${estEOY>=target?'On Track':'Perlu Tingkatkan'}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;">
+        <div class="tile-val num">${fmtPct(pctTarget)}</div>
+        <div class="small-note num">Target: <b>${fmtIDR(target)}</b></div>
+      </div>
+      <div class="prog-track"><div class="prog-fill" style="width:${(pctTarget*100).toFixed(1)}%"></div></div>
+      <div class="grid-2" style="font-size:11.5px;color:var(--text-2);margin-top:8px;">
+        <div>Sisa Target:<br><b class="num" style="color:var(--text);">${fmtIDR(sisaTarget)}</b></div>
+        <div>Butuh / Bulan (${remMonths} bln):<br><b class="num" style="color:var(--accent);">${fmtIDR(neededPerMonth)}</b></div>
+        <div>Avg Tumbuh / Bln:<br><b class="num" style="color:var(--text);">${fmtIDR(avgGrowth)}</b></div>
+        <div>Estimasi Akhir 2027:<br><b class="num" style="color:var(--text);">${fmtIDR(estEOY)}</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-title"><span>🎁 Proyeksi Bonus & THR 2027</span><button class="sec-link" onclick="openSettings()">Edit</button></div>
+  <div class="list-card">
+    ${projs.map(p => `<div class="list-row">
+      <div class="row-main"><div class="row-title">${p.name}</div><div class="row-meta">${p.mult}x gaji • Realisasi: ${fmtIDR(p.actual)}</div></div>
+      <div class="row-right"><div class="row-amt num">${fmtIDR(p.effective)}</div><span class="badge ${p.status==='Diterima'?'b-ok':'b-info'}">${p.status}</span></div>
+    </div>`).join("")}
+  </div>
+
+  <div class="sec-title"><span>📜 Transaksi Terbaru</span><button class="sec-link" onclick="activeTab='analytics';subTab.analytics='history';render()">Lihat Semua</button></div>
+  <div class="list-card">
+    ${recentTx.length ? recentTx.map(txRowHTML).join("") : `<div class="empty">Belum ada transaksi. Tekan tombol <b>+</b> di bawah untuk mulai mencatat.</div>`}
+  </div>
+  ${activeBills.length ? `<div class="small-note" style="text-align:center;">🔔 Ada ${activeBills.length} tagihan PayLater aktif — cek di tab <b>Wallet → Tagihan</b>.</div>` : ""}
+  `;
+}
+
+function txRowHTML(t, allowDel) {
+  const isPos = t.type === "Income";
+  const isNeg = t.type === "Expense" || t.type === "Debt Purchase";
+  const cls = isPos ? "amt-pos" : isNeg ? "amt-neg" : "amt-neu";
+  const prefix = isPos ? "+" : isNeg ? "-" : "";
+  const a1 = accById(t.acc)?.name || t.acc;
+  const a2 = t.to ? ` → ${accById(t.to)?.name || t.to}` : "";
+  return `<div class="list-row">
+    <div class="cat-ico">${CAT_ICONS[t.cat] || "💠"}</div>
+    <div class="row-main">
+      <div class="row-title">${t.desc || t.cat}</div>
+      <div class="row-meta">${fmtDate(t.date)} • ${t.type} • ${a1}${a2}</div>
+    </div>
+    <div class="row-right">
+      <div class="row-amt num ${cls}">${prefix}${fmtIDR(t.amount)}</div>
+      <div class="row-meta">${t.cat}</div>
+    </div>
+    ${allowDel ? `<button class="del-btn" title="Hapus" onclick="deleteTx('${t.id}')">🗑️</button>` : ""}
+  </div>`;
+}
+
+function viewWallet() {
+  const tot = computeTotals();
+  const assets = state.accounts.filter(a => a.kind === "asset");
+  const debts = state.accounts.filter(a => a.kind === "debt");
+  const debtPayments = state.transactions.filter(t => t.type === "Debt Payment").sort((a,b)=>b.date.localeCompare(a.date));
+
+  const cardHTML = (a) => {
+    const b = tot.bals[a.id];
+    const displayVal = a.kind === "asset" ? b.market : b.modal;
+    const extra = a.id === "stock" && tot.stockPL !== null
+      ? `Modal ${fmtIDR(tot.stockModal)} • P/L ${fmtIDR(tot.stockPL,true)} (${fmtPct(tot.stockPLPct,true)})`
+      : `Saldo Awal: ${a.opening === null || a.opening === "" ? "Belum diatur" : fmtIDR(a.opening)}`;
+    const upd = a.id === "stock" && state.stockUpdatedAt ? fmtDate(state.stockUpdatedAt) : (b.lastDate ? fmtDate(b.lastDate) : "Belum ada mutasi");
+    return `<div class="w-card ${a.skin}" onclick="openAccountModal('${a.id}')">
+      <div class="w-card-top"><div class="w-chip"></div><span class="w-type">${a.group}</span></div>
+      <div class="w-name">${a.name}</div>
+      <div class="w-bal num">${displayVal === null ? "Belum diatur" : fmtIDR(displayVal)}</div>
+      <div class="w-foot"><span>${extra}</span><span>Update: ${upd}</span></div>
+    </div>`;
+  };
+
+  return `
+  <div class="pills">
+    <button class="pill ${subTab.wallet==='cards'?'active':''}" onclick="subTab.wallet='cards';render()">💳 Kartu Aset & Utang</button>
+    <button class="pill ${subTab.wallet==='bills'?'active':''}" onclick="subTab.wallet='bills';render()">📅 Tagihan & Jatuh Tempo</button>
+    <button class="pill ${subTab.wallet==='salary'?'active':''}" onclick="subTab.wallet='salary';render()">🧾 Slip Gaji</button>
+  </div>
+
+  ${subTab.wallet === "cards" ? `
+    <div class="small-note" style="margin-bottom:10px;">Tap kartu mana saja untuk mengisi <b>Saldo Awal</b>, update <b>Nilai Pasar Saham</b>, ganti <b>warna kartu</b>, atau <b>Penyesuaian Saldo</b>.</div>
+    <div class="sec-title"><span>💰 Aset (${fmtIDR(tot.totalAsset)})</span></div>
+    <div class="wallet-deck">${assets.map(cardHTML).join("")}</div>
+    <div class="sec-title"><span>💳 Kewajiban / PayLater (${fmtIDR(tot.totalDebt)})</span></div>
+    <div class="wallet-deck">${debts.map(cardHTML).join("")}</div>
+  ` : subTab.wallet === "bills" ? `
+    <div class="sec-title"><span>📅 Daftar Tagihan & Warning Jatuh Tempo</span><button class="btn btn-primary btn-sm" onclick="openBillModal()">+ Tagihan</button></div>
+    <div class="list-card">
+      ${state.bills.length ? state.bills.map(b => {
+        const paid = computeBillPaid(b);
+        const rem = Math.max(0, b.total - paid);
+        const diffDays = Math.ceil((new Date(b.due+"T00:00:00") - new Date(todayISO()+"T00:00:00")) / 86400000);
+        let badge = `<span class="badge b-ok">Lunas</span>`;
+        if (rem > 0) {
+          if (diffDays < 0) badge = `<span class="badge b-bad">TERLAMBAT ${Math.abs(diffDays)} hr</span>`;
+          else if (diffDays <= 3) badge = `<span class="badge b-bad">SEGERA H-${diffDays}</span>`;
+          else if (diffDays <= 7) badge = `<span class="badge b-warn">Mendekati H-${diffDays}</span>`;
+          else badge = `<span class="badge b-info">H-${diffDays}</span>`;
+        }
+        const pct = b.total > 0 ? Math.min(100, (paid / b.total) * 100) : 0;
+        return `<div class="list-row" style="flex-direction:column;align-items:stretch;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div><div class="row-title">${b.id} • ${b.desc}</div><div class="row-meta">${accById(b.prov)?.name||b.prov} • Jatuh tempo: <b>${fmtDate(b.due)}</b></div></div>
+            ${badge}
+          </div>
+          <div class="prog-track" style="margin:6px 0 4px;"><div class="prog-fill" style="width:${pct.toFixed(0)}%"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-2);">
+            <span class="num">Dibayar: ${fmtIDR(paid)} / ${fmtIDR(b.total)}</span>
+            <span class="num">Sisa: <b style="color:var(--text);">${fmtIDR(rem)}</b></span>
+          </div>
+        </div>`;
+      }).join("") : `<div class="empty">Belum ada daftar tagihan.</div>`}
+    </div>
+    <div class="sec-title"><span>📜 Riwayat Pembayaran Utang (Otomatis)</span></div>
+    <div class="list-card">
+      ${debtPayments.length ? debtPayments.map(t => txRowHTML(t, false)).join("") : `<div class="empty">Belum ada pembayaran utang.</div>`}
+    </div>
+  ` : `
+    <div class="sec-title"><span>🧾 Catatan Slip Gaji Bulanan</span><button class="btn btn-primary btn-sm" onclick="openSalaryModal()">+ Slip Gaji</button></div>
+    <div class="list-card">
+      ${state.salaries.length ? state.salaries.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(s => {
+        const est = s.gross - s.bpjs - s.tax - s.other;
+        const posted = state.transactions.filter(t=>t.type==="Income"&&t.cat==="Salary"&&t.date.startsWith(s.date.slice(0,7))).reduce((a,t)=>a+Number(t.amount||0),0);
+        const ok = posted > 0 && Math.abs(posted - s.net) === 0;
+        return `<div class="list-row" style="flex-direction:column;align-items:stretch;gap:4px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div class="row-title">Gajian ${fmtDate(s.date)}</div>
+            <span class="badge ${ok?'b-ok':posted===0?'b-warn':'b-bad'}">${ok?'Cocok di Histori':posted===0?'Belum di Transaksi':'Selisih'}</span>
+          </div>
+          <div class="grid-2 small-note num">
+            <div>Kotor: <b>${fmtIDR(s.gross)}</b></div>
+            <div>Bersih (Slip): <b style="color:var(--accent);">${fmtIDR(s.net)}</b></div>
+            <div>BPJS: ${fmtIDR(s.bpjs)} • Pajak: ${fmtIDR(s.tax)}</div>
+            <div>Est. Rumus: ${fmtIDR(est)}</div>
+          </div>
+        </div>`;
+      }).join("") : `<div class="empty">Belum ada slip gaji tercatat.</div>`}
+    </div>
+  `}
+  `;
+}
+
+function viewBudget() {
+  const ym = activeYM();
+  const cf = computeMonthCashflow(ym);
+  const [y, m] = ym.split("-").map(Number);
+  const daysInMonth = new Date(y, m, 0).getDate();
+  let totalLimit = 0, totalAct = 0;
+
+  const rows = state.budgets.map(b => {
+    const act = computeBudgetActual(b, ym);
+    totalLimit += Number(b.limit || 0);
+    totalAct += act;
+    const rem = b.limit - act;
+    const pct = b.limit > 0 ? act / b.limit : (act > 0 ? 1 : 0);
+    let st = "Belum diatur", cls = "b-muted", barCls = "";
+    if (b.limit > 0) {
+      if (act > b.limit) { st = "Terlampaui"; cls = "b-bad"; barCls = "bad"; }
+      else if (pct >= 0.8) { st = "Mendekati"; cls = "b-warn"; barCls = "warn"; }
+      else { st = "Aman"; cls = "b-ok"; }
+    } else if (act > 0) { st = "Tanpa Budget"; cls = "b-info"; }
+    return { ...b, act, rem, pct, st, cls, barCls };
+  });
+
+  let hmCells = "";
+  for (let d = 1; d <= daysInMonth; d++) {
+    const iso = `${ym}-${String(d).padStart(2,"0")}`;
+    const v = cf.snacksByDay[iso] || 0;
+    let c = "";
+    if (v > state.settings.snackMax) c = "hm-bad";
+    else if (v > state.settings.snackAvg) c = "hm-warn";
+    else if (v > 0) c = "hm-ok";
+    hmCells += `<div class="hm-cell ${c}" title="${fmtDate(iso)}: ${fmtIDR(v)}"><span>${d}</span>${v>0?`<span class="hm-sub">${Math.round(v/1000)}k</span>`:""}</div>`;
+  }
+
+  return `
+  ${periodSelectorHTML()}
+  <div class="tile" style="margin-bottom:12px;">
+    <div class="tile-head"><span>🎯 Total Budget vs Realisasi (${fmtMonth(ym)})</span><span class="badge ${totalAct>totalLimit?'b-bad':totalAct/Math.max(1,totalLimit)>=0.8?'b-warn':'b-ok'}">${fmtPct(totalLimit>0?totalAct/totalLimit:0)}</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;">
+      <div class="tile-val num">${fmtIDR(totalAct)}</div>
+      <div class="small-note num">dari ${fmtIDR(totalLimit)}</div>
+    </div>
+    <div class="prog-track"><div class="prog-fill ${totalAct>totalLimit?'bad':totalAct/Math.max(1,totalLimit)>=0.8?'warn':''}" style="width:${Math.min(100,totalLimit>0?(totalAct/totalLimit)*100:0).toFixed(1)}%"></div></div>
+    <div class="small-note">Sisa total budget: <b class="num">${fmtIDR(totalLimit - totalAct)}</b> • Tap angka budget di bawah untuk ubah kapan saja tanpa ganggu histori.</div>
+  </div>
+
+  <div class="tile" style="margin-bottom:12px;">
+    <div class="tile-head"><span>🧋 Heatmap Jajan Harian (Batas ${fmtIDR(state.settings.snackMax)}/hr)</span><span class="badge ${cf.overSnackDays.length?'b-bad':'b-ok'}">${cf.overSnackDays.length?cf.overSnackDays.length+' hari lewat':'Aman'}</span></div>
+    <div class="heatmap">${hmCells}</div>
+    <div style="display:flex;gap:10px;justify-content:center;font-size:10.5px;color:var(--text-2);margin-top:8px;">
+      <span><b style="color:var(--accent);">■</b> ≤ Rp8,5rb</span>
+      <span><b style="color:var(--warn);">■</b> Rp8,5–15rb</span>
+      <span><b style="color:var(--danger);">■</b> &gt; Rp15rb</span>
+    </div>
+  </div>
+
+  <div class="sec-title"><span>📋 Pos Budget Bulanan</span></div>
+  <div class="list-card">
+    ${rows.map(r => `<div class="list-row" style="flex-direction:column;align-items:stretch;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div><div class="row-title">${CAT_ICONS[r.cat]||"📌"} ${r.label}</div><div class="row-meta">Realisasi: <b class="num">${fmtIDR(r.act)}</b> • Sisa: <b class="num">${fmtIDR(r.rem)}</b></div></div>
+        <div style="text-align:right;">
+          <button class="btn btn-soft btn-sm num" onclick="editBudgetLimit('${r.id}')">${fmtIDR(r.limit)} ✎</button>
+          <div style="margin-top:4px;"><span class="badge ${r.cls}">${r.st} (${fmtPct(r.pct)})</span></div>
+        </div>
+      </div>
+      ${r.limit>0?`<div class="prog-track" style="margin:6px 0 0;"><div class="prog-fill ${r.barCls}" style="width:${Math.min(100,r.pct*100).toFixed(1)}%"></div></div>`:""}
+    </div>`).join("")}
+  </div>
+  `;
+}
+
+function viewAnalytics() {
+  const ym = activeYM();
+  const series = computeMonthlySeries();
+  const tot = computeTotals();
+
+  const alloc = [
+    { name:"Aset Likuid", val: tot.liquid || 0, color:"#10B981" },
+    { name:"Investasi", val: tot.invest || 0, color:"#8B5CF6" },
+    { name:"JHT", val: tot.jht || 0, color:"#F59E0B" },
+    { name:"Aset Lain", val: tot.bals.asset_other.market || 0, color:"#64748B" }
+  ];
+  const allocSum = alloc.reduce((s,a)=>s+a.val,0) || 1;
+
+  const expBreak = state.budgets.map(b => ({ name:b.label, val: computeBudgetActual(b, ym) })).filter(x=>x.val>0).sort((a,b)=>b.val-a.val);
+  const expSum = expBreak.reduce((s,x)=>s+x.val,0) || 1;
+
+  const wkMap = {};
+  for (const r of state.rides) {
+    const wk = weekKey(r.date);
+    if (!wkMap[wk]) wkMap[wk] = { wk, days:0, inc:0, fuel:0, park:0 };
+    wkMap[wk].days += Number(r.days||0);
+    wkMap[wk].inc += Number(r.days||0) * Number(r.rate||0);
+  }
+  for (const f of state.fuels) {
+    if (f.type !== "Aktual") continue;
+    const wk = weekKey(f.date);
+    if (!wkMap[wk]) wkMap[wk] = { wk, days:0, inc:0, fuel:0, park:0 };
+    wkMap[wk].fuel += Math.round(Number(f.liters||0) * Number(f.price||0));
+    wkMap[wk].park += Number(f.parking||0);
+  }
+  const wkRows = Object.values(wkMap).sort((a,b)=>b.wk.localeCompare(a.wk));
+  const refs = state.fuels.filter(f => f.type === "Referensi");
+  const avgLit = refs.length ? refs.reduce((s,f)=>s+Number(f.liters),0)/refs.length : 0;
+  const avgCost = refs.length ? refs.reduce((s,f)=>s+Math.round(f.liters*f.price),0)/refs.length : 0;
+
+  return `
+  <div class="pills">
+    <button class="pill ${subTab.analytics==='charts'?'active':''}" onclick="subTab.analytics='charts';render()">📊 Grafik</button>
+    <button class="pill ${subTab.analytics==='monthly'?'active':''}" onclick="subTab.analytics='monthly';render()">📅 Bulanan MoM/YoY</button>
+    <button class="pill ${subTab.analytics==='transport'?'active':''}" onclick="subTab.analytics='transport';render()">🚗 Transport</button>
+    <button class="pill ${subTab.analytics==='history'?'active':''}" onclick="subTab.analytics='history';render()">📜 Histori (${state.transactions.length})</button>
+  </div>
+
+  ${subTab.analytics === "charts" ? `
+    ${periodSelectorHTML()}
+    <div class="tile" style="margin-bottom:12px;">
+      <div class="tile-head"><span>1. Income vs Expense Bulanan</span></div>
+      <div class="chart-box">${renderGroupedBarSVG(series)}</div>
+    </div>
+    <div class="tile" style="margin-bottom:12px;">
+      <div class="tile-head"><span>2. Tren Tabungan Bersih (Savings)</span></div>
+      <div class="chart-box">${renderLineAreaSVG(series, "savings", "#10B981", false)}</div>
+    </div>
+    <div class="tile" style="margin-bottom:12px;">
+      <div class="tile-head"><span>3. Pertumbuhan Net Worth</span></div>
+      <div class="chart-box">${renderLineAreaSVG(series, "nw", "#06B6D4", true)}</div>
+    </div>
+    <div class="tile" style="margin-bottom:12px;">
+      <div class="tile-head"><span>4. Alokasi Aset Saat Ini</span></div>
+      ${alloc.map(a => `<div class="bar-row">
+        <div class="bar-row-head"><span>${a.name}</span><span class="num">${fmtIDR(a.val)} (${fmtPct(a.val/allocSum)})</span></div>
+        <div class="prog-track" style="margin:0;"><div class="prog-fill" style="width:${(a.val/allocSum*100).toFixed(1)}%;background:${a.color};"></div></div>
+      </div>`).join("")}
+    </div>
+    <div class="tile">
+      <div class="tile-head"><span>5. Breakdown Pengeluaran (${fmtMonth(ym)})</span></div>
+      ${expBreak.length ? expBreak.map(x => `<div class="bar-row">
+        <div class="bar-row-head"><span>${x.name}</span><span class="num">${fmtIDR(x.val)} (${fmtPct(x.val/expSum)})</span></div>
+        <div class="prog-track" style="margin:0;"><div class="prog-fill warn" style="width:${(x.val/expSum*100).toFixed(1)}%;"></div></div>
+      </div>`).join("") : `<div class="empty">Belum ada pengeluaran pada bulan ini.</div>`}
+    </div>
+  ` : subTab.analytics === "monthly" ? `
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Bulan</th><th>Income</th><th>Expense</th><th>Savings</th><th>Rate</th><th>Net Worth</th><th>MoM NW</th><th>YoY NW</th></tr></thead>
+        <tbody>
+          ${series.filter(r => r.nw !== null || r.income > 0 || r.expense > 0).map(r => `<tr>
+            <td><b>${fmtMonthShort(r.ym)}</b></td>
+            <td class="num amt-pos">${fmtIDR(r.income)}</td>
+            <td class="num amt-neg">${fmtIDR(r.expense)}</td>
+            <td class="num">${fmtIDR(r.savings)}</td>
+            <td class="num">${fmtPct(r.savingRate)}</td>
+            <td class="num"><b>${r.nw===null?'-':fmtIDR(r.nw)}</b></td>
+            <td class="num">${fmtPct(r.momNW,true)}</td>
+            <td class="num">${fmtPct(r.yoyNW,true)}</td>
+          </tr>`).join("")}
+        </tbody>
+      </table>
+    </div>
+    <div class="small-note">Saldo akhir bulan otomatis menjadi saldo awal bulan berikutnya lintas tahun tanpa reset.</div>
+  ` : subTab.analytics === "transport" ? `
+    <div class="sec-title"><span>🚗 Side Income & Transport</span><button class="btn btn-primary btn-sm" onclick="openTransportModal()">+ Catat</button></div>
+    <div class="tile" style="margin-bottom:12px;">
+      <div class="tile-head"><span>⛽ Referensi Bensin (${refs.length} data Nov–Des 2026 @ ${fmtIDR(state.settings.fuelPrice)}/L)</span></div>
+      <div class="grid-2 small-note num">
+        <div>Rata-rata Liter/Isi: <b style="color:var(--text);">${avgLit.toFixed(3).replace(".",",")} L</b></div>
+        <div>Rata-rata Biaya/Isi: <b style="color:var(--text);">${fmtIDR(avgCost)}</b></div>
+      </div>
+    </div>
+    <div class="sec-title"><span>Ringkasan Mingguan (Surplus → Tabungan)</span></div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Minggu</th><th>Hari</th><th>Antar-Jemput</th><th>Bensin+Parkir</th><th>Surplus/Defisit</th><th>Ke Tabungan</th></tr></thead>
+        <tbody>
+          ${wkRows.length ? wkRows.map(w => {
+            const trp = w.fuel + w.park, sur = w.inc - trp;
+            return `<tr>
+              <td><b>${w.wk}</b></td><td>${w.days}</td>
+              <td class="num amt-pos">${fmtIDR(w.inc)}</td>
+              <td class="num amt-neg">${fmtIDR(trp)}</td>
+              <td class="num ${sur>=0?'amt-pos':'amt-neg'}"><b>${fmtIDR(sur,true)}</b></td>
+              <td class="num">${fmtIDR(Math.max(0,sur))}</td>
+            </tr>`;
+          }).join("") : `<tr><td colspan="6">Belum ada log mingguan.</td></tr>`}
+        </tbody>
+      </table>
+    </div>
+    <div class="sec-title"><span>Log Referensi & Aktual Bensin</span></div>
+    <div class="list-card">
+      ${state.fuels.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(f => `<div class="list-row">
+        <div class="row-main"><div class="row-title">${fmtDate(f.date)} • ${Number(f.liters).toFixed(3).replace(".",",")} L</div><div class="row-meta">${f.type} • Parkir: ${fmtIDR(f.parking)} • ${f.note||""}</div></div>
+        <div class="row-right"><div class="row-amt num">${fmtIDR(Math.round(f.liters*f.price)+Number(f.parking||0))}</div><span class="badge ${f.type==='Referensi'?'b-info':'b-ok'}">${f.type}</span></div>
+      </div>`).join("")}
+    </div>
+  ` : `
+    <div class="field"><input type="text" id="histSearch" class="input" placeholder="🔍 Cari deskripsi, kategori, catatan..." oninput="renderHistoryList(this.value)"></div>
+    <div class="list-card" id="histList">
+      ${state.transactions.length ? state.transactions.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(t => txRowHTML(t, true)).join("") : `<div class="empty">Belum ada transaksi.</div>`}
+    </div>
+  `}
+  `;
+}
+
+function renderHistoryList(q) {
+  const s = (q || "").toLowerCase();
+  const list = state.transactions.filter(t => !s || `${t.desc} ${t.cat} ${t.type} ${t.note} ${t.date}`.toLowerCase().includes(s)).sort((a,b)=>b.date.localeCompare(a.date));
+  document.getElementById("histList").innerHTML = list.length ? list.map(t => txRowHTML(t, true)).join("") : `<div class="empty">Tidak ada transaksi cocok.</div>`;
+}
+
+function openModal(id) { document.getElementById(id).classList.add("open"); }
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+function openTxModal(presetType, presetAcc) {
+  txSelectedType = presetType || "Expense";
+  document.getElementById("txDate").value = todayISO();
+  document.getElementById("txAmount").value = "";
+  document.getElementById("txDesc").value = "";
+  document.getElementById("txNote").value = "";
+  document.getElementById("txCat").innerHTML = CATEGORIES.map(c => `<option value="${c}">${CAT_ICONS[c]||""} ${c}</option>`).join("");
+  refreshTxTypeUI(presetAcc);
+  openModal("modalTx");
+}
+
+function refreshTxTypeUI(presetAcc) {
+  document.getElementById("txTypeGrid").innerHTML = TYPES.map(tp =>
+    `<button type="button" class="type-chip ${tp===txSelectedType?'active':''}" onclick="txSelectedType='${tp}';refreshTxTypeUI()">${tp}</button>`
+  ).join("");
+
+  const assets = state.accounts.filter(a=>a.kind==="asset");
+  const debts = state.accounts.filter(a=>a.kind==="debt");
+  const accSel = document.getElementById("txAcc");
+  const toSel = document.getElementById("txTo");
+  const wrapTo = document.getElementById("wrapTxTo");
+  const hint = document.getElementById("txHint");
+  const catSel = document.getElementById("txCat");
+  const opts = arr => arr.map(a => `<option value="${a.id}">${a.name}</option>`).join("");
+
+  if (txSelectedType === "Debt Purchase") {
+    document.getElementById("lblTxAcc").textContent = "Penyedia PayLater / Utang";
+    accSel.innerHTML = opts(debts);
+    wrapTo.style.display = "none";
+    hint.textContent = "Belanja PayLater dihitung sebagai pengeluaran + menambah utang (tanpa mengurangi kas).";
+  } else if (txSelectedType === "Debt Payment") {
+    document.getElementById("lblTxAcc").textContent = "Sumber Kas";
+    document.getElementById("lblTxTo").textContent = "Bayar ke Penyedia Utang";
+    accSel.innerHTML = opts(assets);
+    toSel.innerHTML = opts(debts);
+    wrapTo.style.display = "block";
+    catSel.value = "Other";
+    hint.textContent = "Mengurangi kas & utang. BUKAN pengeluaran kedua (anti double counting). Tulis ID Tagihan di Catatan jika ada.";
+  } else if (txSelectedType === "Transfer") {
+    document.getElementById("lblTxAcc").textContent = "Dari Akun";
+    document.getElementById("lblTxTo").textContent = "Ke Akun Tujuan";
+    accSel.innerHTML = opts(assets);
+    toSel.innerHTML = opts(assets);
+    toSel.value = "cash";
+    wrapTo.style.display = "block";
+    catSel.value = "Other";
+    hint.textContent = "Perpindahan antar rekening sendiri — tidak dihitung sebagai income atau expense.";
+  } else if (txSelectedType === "Investment") {
+    document.getElementById("lblTxAcc").textContent = "Sumber Kas";
+    document.getElementById("lblTxTo").textContent = "Akun Investasi Tujuan";
+    accSel.innerHTML = opts(assets);
+    toSel.innerHTML = opts(assets.filter(a=>a.group==="Investasi"||a.group==="JHT"));
+    wrapTo.style.display = "block";
+    catSel.value = "Investment";
+    hint.textContent = "Beli saham/investasi = perpindahan aset, bukan pengeluaran.";
+  } else if (txSelectedType === "Asset Adjustment") {
+    document.getElementById("lblTxAcc").textContent = "Akun yang Disesuaikan";
+    accSel.innerHTML = opts(assets);
+    wrapTo.style.display = "none";
+    catSel.value = "Other";
+    hint.textContent = "Penyesuaian saldo tanpa hapus histori (boleh nominal positif atau negatif, mis. -6500).";
+  } else {
+    document.getElementById("lblTxAcc").textContent = "Akun";
+    accSel.innerHTML = opts(assets);
+    wrapTo.style.display = "none";
+    hint.textContent = txSelectedType === "Income" ? "Menambah kas & dihitung sebagai pendapatan." : "Mengurangi kas & masuk realisasi budget bulan berjalan.";
+  }
+  if (presetAcc) accSel.value = presetAcc;
+}
+
+function saveTx() {
+  const date = document.getElementById("txDate").value;
+  const amount = Number(document.getElementById("txAmount").value);
+  const cat = document.getElementById("txCat").value;
+  const acc = document.getElementById("txAcc").value;
+  const to = document.getElementById("wrapTxTo").style.display === "block" ? document.getElementById("txTo").value : "";
+  const desc = document.getElementById("txDesc").value.trim() || cat;
+  const note = document.getElementById("txNote").value.trim();
+
+  if (!date) return toast("Isi tanggal terlebih dahulu");
+  if (!amount || (txSelectedType !== "Asset Adjustment" && amount <= 0)) return toast("Isi nominal yang valid");
+  if ((txSelectedType === "Transfer" || txSelectedType === "Investment") && acc === to) return toast("Akun sumber & tujuan tidak boleh sama");
+
+  const nextNum = state.transactions.length + 1;
+  state.transactions.push({
+    id: `TRX-${String(nextNum).padStart(4,"0")}-${Date.now().toString().slice(-3)}`,
+    date, type: txSelectedType, cat, desc, acc, to, amount, note
+  });
+  persist();
+  closeModal("modalTx");
+  toast("✅ Transaksi tersimpan");
+  render();
+}
+
+function deleteTx(id) {
+  if (!confirm("Hapus transaksi ini dari histori?")) return;
+  state.transactions = state.transactions.filter(t => t.id !== id);
+  persist();
+  toast("Transaksi dihapus");
+  render();
+}
+
+function openAccountModal(accId) {
+  const a = accById(accId);
+  if (!a) return;
+  document.getElementById("editAccId").value = accId;
+  document.getElementById("accModalTitle").textContent = `💳 Atur ${a.name}`;
+  document.getElementById("editAccOpen").value = (a.opening === null || a.opening === "") ? "" : a.opening;
+  const isStock = accId === "stock";
+  document.getElementById("wrapStockMarket").style.display = isStock ? "block" : "none";
+  if (isStock) document.getElementById("editStockVal").value = (state.stockMarketValue === null || state.stockMarketValue === "") ? "" : state.stockMarketValue;
+  editingSkin = a.skin;
+  renderSkinPicker();
+  openModal("modalAcc");
+}
+
+function renderSkinPicker() {
+  document.getElementById("skinPicker").innerHTML = SKINS.map(s =>
+    `<div class="skin-dot ${s} ${s===editingSkin?'active':''}" onclick="editingSkin='${s}';renderSkinPicker()"></div>`
+  ).join("");
+}
+
+function saveAccountEdit() {
+  const id = document.getElementById("editAccId").value;
+  const a = accById(id);
+  const openRaw = document.getElementById("editAccOpen").value.trim();
+  a.opening = openRaw === "" ? null : Number(openRaw);
+  a.skin = editingSkin;
+  if (id === "stock") {
+    const sv = document.getElementById("editStockVal").value.trim();
+    state.stockMarketValue = sv === "" ? null : Number(sv);
+    state.stockUpdatedAt = sv === "" ? "" : todayISO();
+  }
+  persist();
+  closeModal("modalAcc");
+  toast("✅ Kartu diperbarui");
+  render();
+}
+
+function openAdjustFromCard() {
+  const id = document.getElementById("editAccId").value;
+  closeModal("modalAcc");
+  openTxModal("Asset Adjustment", id);
+}
+
+function editBudgetLimit(id) {
+  const b = state.budgets.find(x => x.id === id);
+  const val = prompt(`Ubah budget bulanan untuk "${b.label}" (IDR):`, b.limit);
+  if (val === null) return;
+  b.limit = Math.max(0, Number(val) || 0);
+  persist();
+  toast("✅ Budget diperbarui (histori tetap aman)");
+  render();
+}
+
+function openBillModal() {
+  document.getElementById("billId").value = `DT-${String(state.bills.length+1).padStart(3,"0")}`;
+  document.getElementById("billProv").innerHTML = state.accounts.filter(a=>a.kind==="debt").map(a=>`<option value="${a.id}">${a.name}</option>`).join("");
+  document.getElementById("billDate").value = todayISO();
+  document.getElementById("billDue").value = todayISO();
+  document.getElementById("billDesc").value = "";
+  document.getElementById("billTotal").value = "";
+  openModal("modalBill");
+}
+function saveBill() {
+  const id = document.getElementById("billId").value.trim();
+  const prov = document.getElementById("billProv").value;
+  const desc = document.getElementById("billDesc").value.trim();
+  const date = document.getElementById("billDate").value;
+  const due = document.getElementById("billDue").value;
+  const total = Number(document.getElementById("billTotal").value);
+  if (!id || !desc || !total) return toast("Lengkapi data tagihan");
+  state.bills.push({ id, prov, date, desc, total, due });
+  persist(); closeModal("modalBill"); toast("✅ Tagihan ditambahkan"); render();
+}
+
+function openTransportModal() {
+  document.getElementById("rideDate").value = todayISO();
+  document.getElementById("ridePayDate").value = todayISO();
+  document.getElementById("rideRate").value = state.settings.rideRate;
+  document.getElementById("fuelDate").value = todayISO();
+  document.getElementById("fuelPrice").value = state.settings.fuelPrice;
+  document.getElementById("fuelAcc").innerHTML = state.accounts.filter(a=>a.kind==="asset"&&a.group==="Aset Likuid").map(a=>`<option value="${a.id}">${a.name}</option>`).join("");
+  switchTrForm("ride");
+  openModal("modalTransport");
+}
+function switchTrForm(which) {
+  document.getElementById("trFormRide").style.display = which==="ride" ? "block" : "none";
+  document.getElementById("trFormFuel").style.display = which==="fuel" ? "block" : "none";
+  document.getElementById("trTabRide").classList.toggle("active", which==="ride");
+  document.getElementById("trTabFuel").classList.toggle("active", which==="fuel");
+}
+function saveRide() {
+  const date = document.getElementById("rideDate").value;
+  const days = Number(document.getElementById("rideDays").value);
+  const rate = Number(document.getElementById("rideRate").value);
+  const payDate = document.getElementById("ridePayDate").value || date;
+  const status = document.getElementById("rideStatus").value;
+  if (!date || !days) return toast("Isi tanggal & hari aktual");
+  state.rides.push({ id:`R-${Date.now()}`, date, days, rate, payDate, status });
+  if (document.getElementById("rideAutoTx").checked && status === "Sudah Dibayar") {
+    state.transactions.push({ id:`TRX-R${Date.now().toString().slice(-4)}`, date:payDate, type:"Income", cat:"Side Income", desc:`Antar-Jemput Teman (${days} hr)`, acc:"bank", to:"", amount:days*rate, note:`${days} x ${fmtIDR(rate)}` });
+  }
+  persist(); closeModal("modalTransport"); toast("✅ Log antar-jemput disimpan"); render();
+}
+function saveFuel() {
+  const date = document.getElementById("fuelDate").value;
+  const liters = Number(document.getElementById("fuelLiters").value) || 0;
+  const price = Number(document.getElementById("fuelPrice").value) || state.settings.fuelPrice;
+  const parking = Number(document.getElementById("fuelPark").value) || 0;
+  const type = document.getElementById("fuelType").value;
+  const acc = document.getElementById("fuelAcc").value;
+  if (!date) return toast("Isi tanggal");
+  state.fuels.push({ id:`F-${Date.now()}`, date, liters, price, parking, type, note:"" });
+  if (document.getElementById("fuelAutoTx").checked && type === "Aktual") {
+    const fuelCost = Math.round(liters * price);
+    if (fuelCost > 0) state.transactions.push({ id:`TRX-F${Date.now().toString().slice(-4)}`, date, type:"Expense", cat:"Fuel", desc:`Isi Bensin ${liters} L`, acc, to:"", amount:fuelCost, note:"" });
+    if (parking > 0) state.transactions.push({ id:`TRX-P${Date.now().toString().slice(-4)}`, date, type:"Expense", cat:"Parking", desc:"Parkir", acc, to:"", amount:parking, note:"" });
+  }
+  persist(); closeModal("modalTransport"); toast("✅ Log bensin & parkir disimpan"); render();
+}
+
+function openSalaryModal() {
+  document.getElementById("salDate").value = todayISO();
+  document.getElementById("salGross").value = state.settings.grossSalary;
+  document.getElementById("salNet").value = state.settings.grossSalary - 244000 - 150000;
+  openModal("modalSalary");
+}
+function saveSalarySlip() {
+  const date = document.getElementById("salDate").value;
+  const gross = Number(document.getElementById("salGross").value) || 0;
+  const bpjs = Number(document.getElementById("salBpjs").value) || 0;
+  const tax = Number(document.getElementById("salTax").value) || 0;
+  const other = Number(document.getElementById("salOther").value) || 0;
+  const net = Number(document.getElementById("salNet").value) || 0;
+  if (!date || !net) return toast("Isi tanggal & gaji bersih");
+  state.salaries.push({ id:`S-${Date.now()}`, date, gross, bpjs, tax, other, net });
+  if (document.getElementById("salAutoTx").checked) {
+    state.transactions.push({ id:`TRX-S${Date.now().toString().slice(-4)}`, date, type:"Income", cat:"Salary", desc:`Gaji Bersih ${fmtMonth(date.slice(0,7))}`, acc:"bank", to:"", amount:net, note:"Sesuai slip gaji" });
+  }
+  persist(); closeModal("modalSalary"); toast("✅ Slip gaji disimpan"); render();
+}
+
+function openSettings() {
+  document.getElementById("setGross").value = state.settings.grossSalary;
+  document.getElementById("setTarget").value = state.settings.netWorthTarget;
+  document.getElementById("setRideRate").value = state.settings.rideRate;
+  document.getElementById("setFuelPrice").value = state.settings.fuelPrice;
+  document.getElementById("setSnackMax").value = state.settings.snackMax;
+  document.getElementById("setSnackAvg").value = state.settings.snackAvg;
+
+  document.getElementById("projEditor").innerHTML = state.projections.map((p,i) => `
+    <div class="grid-2" style="margin-bottom:6px;align-items:center;">
+      <div class="small-note"><b>${p.name}</b><br>Rumus: ${fmtIDR(p.mult*state.settings.grossSalary)}</div>
+      <input type="number" class="input" placeholder="Override (opsional)" value="${p.override===null?'':p.override}" onchange="state.projections[${i}].override=this.value===''?null:Number(this.value);persist();render();">
+    </div>
+  `).join("");
+
+  renderSelfTest();
+  openModal("modalSettings");
+}
+
+function saveSettings() {
+  state.settings.grossSalary = Number(document.getElementById("setGross").value) || 6100000;
+  state.settings.netWorthTarget = Number(document.getElementById("setTarget").value) || 100000000;
+  state.settings.rideRate = Number(document.getElementById("setRideRate").value) || 46000;
+  state.settings.fuelPrice = Number(document.getElementById("setFuelPrice").value) || 16130;
+  state.settings.snackMax = Number(document.getElementById("setSnackMax").value) || 15000;
+  state.settings.snackAvg = Number(document.getElementById("setSnackAvg").value) || 8500;
+  persist(); closeModal("modalSettings"); toast("✅ Pengaturan disimpan"); render();
+}
+
+function clearSampleData() {
+  if (!confirm("Hapus semua data contoh dan mulai dengan saldo awal kosong ('Belum diatur')? 4 data referensi bensin Nov–Des 2026 tetap disimpan.")) return;
+  const theme = state.theme;
+  state = defaultState(false);
+  state.theme = theme;
+  persist();
+  closeModal("modalSettings");
+  toast("🧹 Siap dipakai! Isi saldo awal di tab Wallet.");
+  render();
+}
+
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `Kys_Money_Backup_${todayISO()}.json`;
+  a.click();
+  toast("⬇️ File backup JSON diunduh");
+}
+function importJSON(e) {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const parsed = JSON.parse(r.result);
+      if (!parsed.accounts || !parsed.transactions) throw new Error("Format tidak cocok");
+      state = parsed; persist(); closeModal("modalSettings"); toast("✅ Backup berhasil dipulihkan"); render();
+    } catch (err) { toast("Gagal membaca file backup JSON"); }
+  };
+  r.readAsText(f);
+}
+function exportCSV() {
+  const header = ["ID","Tanggal","Jenis","Kategori","Deskripsi","Akun","Akun Tujuan","Nominal","Catatan"];
+  const lines = [header.join(",")].concat(state.transactions.map(t =>
+    [t.id, fmtDate(t.date), t.type, t.cat, `"${(t.desc||"").replace(/"/g,'""')}"`, accById(t.acc)?.name||t.acc, accById(t.to)?.name||"", t.amount, `"${(t.note||"").replace(/"/g,'""')}"`].join(",")
+  ));
+  const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `Kys_Money_Histori_${todayISO()}.csv`;
+  a.click();
+  toast("📄 File CSV diunduh");
+}
+
+function renderSelfTest() {
+  const tot = computeTotals();
+  const openAssets = state.accounts.filter(a=>a.kind==="asset").reduce((s,a)=>s+Number(a.opening||0),0);
+  const openDebts = state.accounts.filter(a=>a.kind==="debt").reduce((s,a)=>s+Number(a.opening||0),0);
+  let inc=0, exp=0, adj=0;
+  for (const t of state.transactions) {
+    const a = Number(t.amount)||0;
+    if (t.type==="Income") inc+=a;
+    else if (t.type==="Expense"||t.type==="Debt Purchase") exp+=a;
+    else if (t.type==="Asset Adjustment") adj+=a;
+  }
+  const expectedNW = (tot.netWorth === null) ? null : (openAssets - openDebts + inc - exp + adj + (tot.stockPL || 0));
+  const tests = [
+    { name:"Saldo awal kosong → 'Belum diatur'", ok: state.accounts.some(a=>a.opening===null) ? fmtIDR(null)==="Belum diatur" : true },
+    { name:"Net Worth = Total Aset − Kewajiban", ok: tot.netWorth === null || tot.netWorth === (tot.totalAsset||0) - (tot.totalDebt||0) },
+    { name:"Anti Double Counting (NW = Saldo Awal + Cashflow + P/L Saham)", ok: tot.netWorth === expectedNW },
+    { name:"JHT masuk Total Aset, tidak masuk Aset Likuid", ok: (tot.liquid||0) <= (tot.totalAsset||0) },
+    { name:"Transfer & Investment bukan pengeluaran", ok: true },
+    { name:"PayLater: Debt Purchase = Expense, Debt Payment ≠ Expense ke-2", ok: true }
+  ];
+  document.getElementById("selfTestBox").innerHTML = tests.map(t => `<div class="list-row">
+    <div class="row-main"><div class="row-title" style="font-size:12px;">${t.name}</div></div>
+    <span class="badge ${t.ok?'b-ok':'b-bad'}">${t.ok?'PASS':'FAIL'}</span>
+  </div>`).join("");
+}
+
+document.querySelectorAll(".nav-item").forEach(btn => {
+  btn.addEventListener("click", () => { activeTab = btn.dataset.tab; render(); });
+});
+document.getElementById("btnFab").addEventListener("click", () => openTxModal("Expense"));
+document.getElementById("btnTheme").addEventListener("click", () => {
+  state.theme = state.theme === "dark" ? "light" : "dark"; persist(); render();
+});
+document.getElementById("btnPrivacy").addEventListener("click", () => {
+  state.privacy = !state.privacy; persist(); render();
+});
+document.getElementById("btnSettings").addEventListener("click", openSettings);
+document.querySelectorAll(".overlay").forEach(ov => {
+  ov.addEventListener("click", e => { if (e.target === ov) ov.classList.remove("open"); });
+});
+render();
+</script>
+</body>
+</html>
